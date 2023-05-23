@@ -276,3 +276,58 @@ stack:
 ok_msg: .string "  ok\n"
 ```
 
+Este programa se prueba así desde la consola:
+
+```bash
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-05-23
+$ ./run.sh 01-suma_1_1.s 
+2  ok
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-05-23
+$ 
+```
+
+Vemos que sale el mensaje `2  ok`.  ¡Ha funcionado!
+
+Todavía no estamos ejecutando programas fuente en forth, sino que los estamos "compilando" a pelo e implementándolos directamente en ensamblador. Pero... ¡Ya podemos ejecutar programas forth! Siempre y cuando hayamos implementado previamente las palabras indicadas
+
+Vamos a probar otro programa:
+
+```forth
+1 1 1 + + .
+```
+
+Este programa suma los tres unos y muestra el resultado en la consola (3). Lo probamos primero en gforth:
+
+```bash
+$ gforth
+Gforth 0.7.3, Copyright (C) 1995-2008 Free Software Foundation, Inc.
+Gforth comes with ABSOLUTELY NO WARRANTY; for details type `license'
+Type `bye' to exit
+1 1 1 + + . 3  ok
+```
+
+Para implementarlo con nuestro intérprete lo "compilados" a pelo, realizando las llamadas necesarias. En nuestro caso, el programa forth traducido sería este (el resto de la implementación será igual que en 01-suma-1-1.s:
+
+```asm
+	#-- Programa Forth: 1 1 1 + .
+	jal do_1
+	jal do_1
+	jal do_1
+	jal do_add
+	jal do_add
+	jal do_point
+```
+
+El programa completo está en el fichero `02-suma-1-1-1.s`. Esto es lo que ocurre al ejecutarlo:
+
+```bash
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-05-23
+$ ./run.sh 02-suma_1_1_1.s 
+3  ok
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-05-23
+$ 
+```
+
+### Refactorizando 01-suma-1-1.s
+
+
