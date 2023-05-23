@@ -982,7 +982,7 @@ Este es para cambiar el color a verde
 
 Lo metemos en un único programa para utilizarlo más fácilmente
 
-```
+```forth
 ( Definiciones para secuencias ANSI )
 
 : home 27 emit 91 emit 72 emit ; 
