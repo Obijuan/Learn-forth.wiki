@@ -922,3 +922,10 @@ HOLA  ok
 obijuan@Hoth:~/Develop/Learn-forth/Log/2023-05-23
 $ 
 ```
+
+Ya tengo la palabra `KEY` para leer un carácter del teclado, sin embargo funciona un poco distinto al del forth estándar porque el rars se comporta distinto. En forth, al llamar a key y que el usuario pulse la tecla NO SE HACE ECO de la tecla pulsada. Sin embargo en el RARs sí
+
+También en el RARs, cuando se ejecuta en consola, para introducir 1 carácter hay que apretarlo y además pulsar ENTER
+
+Pero por lo de más está funcionando...
+
