@@ -653,5 +653,13 @@ stack:
         .space 16  #-- Tamaño: 4 palabras
 rstack:
 ```
+Se encuentra en el fichero `05-add3-1-1-1.s`
+
+### Hacia el intérprete
+
+Con esta filosofía, si se implementan las funciones primitivas necesarioas y las de alto nivel, se puede tener un primer intérprete externo. Es lo que voy a intentar hacer. De momento este intérprete sólo ejecutará palabras de forth... no permitirá crear nuevas... Iré creando las cosas a medida que las vaya necesitando
+
+Voy a ecar un vistazo al código del libro "Moving forth"....
+
 
 
