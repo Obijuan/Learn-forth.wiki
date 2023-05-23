@@ -457,3 +457,5 @@ stack:
 
 De esta forma, podemos ir definiendo TODAS las primitivas necesarias. En este enlace, hay una serie de artículos muy buenos sobre las implementaciones de Forth: [http://www.bradrodriguez.com/papers/](http://www.bradrodriguez.com/papers/)  
 
+En esta parte [MOVING FORTH Part 5: The Z80 Primitives](http://www.bradrodriguez.com/papers/moving5.htm) se explica una implementación para el Z80 de las primitivas. **Todas las primitivas** están definidas aquí:  [http://www.bradrodriguez.com/papers/camel80.txt](http://www.bradrodriguez.com/papers/camel80.txt)  
+
