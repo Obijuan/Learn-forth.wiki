@@ -937,3 +937,38 @@ Para aprender más forth voy a leer este libro:
 
 https://www.forth.com/starting-forth/1-forth-stacks-dictionary/
 
+Este programa borra la pantalla (con el código ansi de borrar la pantalla)
+
+```
+74 50 91 27 emit emit emit emit
+```
+
+Este es el mismo, pero puesto en orden:
+
+```
+27 emit 91 emit 50 emit 74 emit
+```
+
+Con este comando cambiamos el color a verde
+
+```
+27 emit 91 emit 51 emit 50 emit 109 emit
+```
+
+Y con este se hace home del cursor:
+
+```
+27 emit 91 emit 72 emit
+```
+
+El comando home lo podemos redefinir así:
+
+```forth
+: home 27 emit 91 emit 72 emit ;  ok
+```
+y el comando CLS como un borrado de pantalla y un home
+
+```forth
+: cls 27 emit 91 emit 50 emit 74 emit home ;
+```
+
