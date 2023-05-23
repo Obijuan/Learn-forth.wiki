@@ -36,23 +36,243 @@ Este programa de Forth está formado por 4 palabras. Cada palabra hace una acci�
 * `+`: Lee de la pila los siguientes dos operandos, los suma y deja el resultado en la pila
 * `.`: Saca de la pila el último valor y lo imprime en la consola
 
-Vamos a empezar a construir nuestro intérprete forth desde 0, para el RISC-V. Inicialmente no tenemos entrada/salida por lo que no podemos todavía implementar la palabra `.` para imprimir el elemento en la cima de la pila. Pero sí podemos implementar las palabras `1` y `+`
+Vamos a empezar a construir nuestro intérprete forth desde 0, para el RISC-V. Vamos a utilizar inicialmente el simulador RARs. Tiene la ventaja de que nos premite validar nuestro código, y depurarlo fácilmente. Otra ventaja es que dispone de Entrada/salida. El principal inconveniente es que NO NOS PERMITE MEZCLAR DATOS CON INSTRUCCIONES, por lo se tienen que hacer en segmetnos separados. En muchas implementaciones de forth el código máquina de la instrucciones está dentro del propio diccionario, junto a los datos. Esto ya lo solventaremos más adelante
 
-Por tanto, nuestro objetivo inicial será implementar el programa forth `1 1 +` directamente en esamblador, intentando imitar lo que el intérprete hace. El programa, en realidad es sencillo, basta con realizar 3 llamadas consecutivas. Una a la subrutina que implementa la palabra `1`, a la que habrá que llamar 2 veces seguidas y luego llamar a la subrutina de suma. Y aquí acaba el programa.
+Nuestro objetivo inicial será implementar el programa forth `1 1 + .` directamente en esamblador, intentando imitar lo que el intérprete hace. El programa, en realidad es sencillo, basta con realizar 4 llamadas consecutivas. Una a la subrutina que implementa la palabra `1`, a la que habrá que llamar 2 veces seguidas, luego llamar a la subrutina de suma y por último a la que implementa la palabra `.`. Y aquí acaba el programa.
 
 En esta primera versión tendríamos el siguiente programa:
 
 ```asm
    .text
-   jal do_1   #-- Ejecutar la palabra 1
-   jal do_1   #-- Ejecutar la palabra 1 (otra vez)
-   jal do_add #-- Ejecutar la palabra +
-inf:  j inf   #-- Terminar
+   jal do_1     #-- Ejecutar la palabra 1
+   jal do_1     #-- Ejecutar la palabra 1 (otra vez)
+   jal do_add   #-- Ejecutar la palabra +
+   jal do_point #-- Ejecutar la palabra .
+   #-- Terminar
 ```
 
-La función do_1() mete el número 1 en la pila. Por ello tenemos que definir primero la pila. Vamos a utilizar una pila pequeña, inicialmente de 4 bytes, para poder depurar fácilmente. Esta pila metemos en el segmento de datos
+La función `do_1()` mete el número 1 en la pila. Por ello tenemos que definir primero la pila. Vamos a utilizar una pila pequeña, inicialmente de **4 bytes**, para poder depurar fácilmente. Esta pila metemos en el segmento de datos
 
 ```asm
    .data
-
+   #-----------------------
+   #-- PILA
+   #----------------------	
+	.space 4
+stack:
 ```
+En nuestra implementación en el rars usamos el modelo compacto de memoria, donde el **código** se sitúa a partir de la **dirección 0** y los datos a partir de la `0x2000`. Por tanto la pila ocupa las posiciones 0x2000, 0x2001, 0x2002 y 0x2003. Inicialmente el **puntero de pila** apunta a la dirección 0x2004. Este valor indica que LA PILA ESTÁ VACIA
+
+Esto es lo que se hace nada más comenzar el programa: inicializar el puntero de pila. Este es el código:
+
+```asm
+  #-- Inicializar la pila
+  la sp, stack
+```
+
+La función `do_1` inserta el número 1 en la pila. Como es el primer elemento, se situará en la dirección `0x2003`. Para ello, esta función debe realizar las siguientes operaciones:
+* Decrementar el puntero de pila (sp) en 1 byte
+* Almacenar el valor 1 en la dirección indicada por sp
+
+Esta es la implementación en RISC-V:
+
+```asm
+#---------------
+#-- Palabra 1	
+#--
+#-- Meter 1 en la pila (PUSH 1)
+#---------------
+
+do_1:
+        #-- Crear espacio en la pila para un byte
+	addi sp,sp,-1
+	
+	#-- Guardar el 1 en la pila
+	li t0, 1
+	sb t0, 0(sp)
+	
+	#-- Hemos terminado
+	ret
+```
+
+Ahora implementamos la operación de suma. Las operaciones que debe hacer son:
+* Obtener el siguiente elemento de la pila
+* Incrementar el puntero de pila en 1 byte
+* Obtener el siguiente elemento de la pila
+* Incrementar el puntero de pila en 1 byte
+* Realizar la suma de los elementos obtenidos
+* Depositar el resultado en la pila, para lo cual debe decrementar primero sp en 1
+
+Esta es la implementacion:
+
+```asm
+#---------------
+#-- Palabra +
+#--
+#-- Obtener los dos ultimos elementos de la pila,
+#-- sumarlos y depositar el resultado en la pila
+#---------------
+do_add:
+
+	#-- Leer el primer elemento
+	lb t0, 0(sp)
+	addi sp,sp,1
+	
+	#-- Leer segundo elemento
+	lb t1, 0(sp)
+	addi sp,sp,1
+	
+	#-- Realizar la suma
+	add t0, t0,t1
+	
+	#-- Guardar resultado en la pila
+	addi sp,sp,-1
+	sb t0, 0(sp)
+	
+	#-- Hemos terminado
+	ret
+```
+
+Y ya por último, para imprimir el resultado basta con leer el elemento de la pila (y luego incrementar sp), y llamar al sistema operativo del simulador para imprimir el resultado. Esta es la implementación:
+
+```asm
+#-------------------------
+#-- Palabra .
+#--
+#-- Sacar el ultimo elemento de la pila e
+#-- imprimirlo
+#-------------------
+do_point:
+	
+	#-- Sacar el elemento de la pila
+	lb t0, 0(sp)
+	addi sp,sp,1
+	
+	#-- Imprimirlo
+	mv a0, t0
+	li a7, PRINT_INT
+	ecall
+	
+	ret
+```
+
+Este es el programa final, que está almacenado el fichero `01-suma-1-1.s`:
+
+```asm
+#--------------------------------------------------------------------
+#-- INTERPRETE DE FORTH. Version 1
+#--
+#--  Implementación en ensamblador del programa Forth:
+#--  1 1 + .
+#--
+#-- El resultado se imprime en la consola del simulador
+#-- Una vez completado, termina
+#--------------------------------------------------------------------
+
+	#-- Servicios del sistema operativo
+	.eqv PRINT_INT 1
+	.eqv EXIT 10
+	.eqv PRINT_STRING 4
+
+	.text
+
+	#-- Inicializar la pila
+	la sp, stack
+
+	#-- Programa Forth: 1 1 + .
+	jal do_1
+	jal do_1
+	jal do_add
+	jal do_point
+			
+	#-- Interprete de forth: Imprimir " ok"
+	la a0, ok_msg
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Terminar
+	li a7, EXIT
+	ecall
+		
+#----------------------------------------------------------------
+#-- Implementacion de las palabras primitivas
+#----------------------------------------------------------------			
+					
+#---------------
+#-- Palabra 1	
+#--
+#-- Meter 1 en la pila (PUSH 1)
+#---------------
+
+do_1:
+        #-- Crear espacio en la pila para un byte
+	addi sp,sp,-1
+	
+	#-- Guardar el 1 en la pila
+	li t0, 1
+	sb t0, 0(sp)
+	
+	#-- Hemos terminado
+	ret
+	
+#---------------
+#-- Palabra +
+#--
+#-- Obtener los dos ultimos elementos de la pila,
+#-- sumarlos y depositar el resultado en la pila
+#---------------
+do_add:
+
+	#-- Leer el primer elemento
+	lb t0, 0(sp)
+	addi sp,sp,1
+	
+	#-- Leer segundo elemento
+	lb t1, 0(sp)
+	addi sp,sp,1
+	
+	#-- Realizar la suma
+	add t0, t0,t1
+	
+	#-- Guardar resultado en la pila
+	addi sp,sp,-1
+	sb t0, 0(sp)
+	
+	#-- Hemos terminado
+	ret
+	
+#-------------------------
+#-- Palabra .
+#--
+#-- Sacar el ultimo elemento de la pila e
+#-- imprimirlo
+#-------------------
+do_point:
+	
+	#-- Sacar el elemento de la pila
+	lb t0, 0(sp)
+	addi sp,sp,1
+	
+	#-- Imprimirlo
+	mv a0, t0
+	li a7, PRINT_INT
+	ecall
+	
+	ret
+	
+	
+#---------------------------------
+#-- SEGMENTO DE DATOS
+#---------------------------------	
+	.data
+	
+   #-----------------------
+   #-- PILA
+   #----------------------	
+	.space 4
+stack:
+
+    #---- Mensajes del interprete
+ok_msg: .string "  ok\n"
+```
+
