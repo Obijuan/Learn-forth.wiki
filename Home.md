@@ -330,6 +330,128 @@ $
 
 ### Refactorizando 01-suma-1-1.s
 
-En las implementaciones de Forth hay muchas instrucciones que se repiten, y que tienen una semántica específica en el intérprete de Forth, por lo que se agrupan en MACROS. Vamos a definir macros para las diferentes partes
+En las implementaciones de Forth hay muchas instrucciones que se repiten, y que tienen una semántica específica en el intérprete de Forth, por lo que se agrupan en **MACROS**. Vamos a definir macros para las diferentes partes
 
+Por un lado tenemos las macros usadas para **acceder al sistema operativo**: 
+* **EXIT**: Terminar
+* **PRINT_T0**: Imprimir el valor del registro t0
+* **PRINT_STRING**: Imprimir una cadena en la consola
+
+Por otro lado están las macro usadas para la implementación de las **palabras primitivas**
+
+* **PUSH_BYTE (valor)**: Meter valor en la pila
+* **PUSH_T0**: Meter el registro t0 en la pila
+* **POP_T0**: Recuperar el registro t0 de la pila
+
+Las implementaciones de las primitivas están en el fichero `primitives.s`. Usando las macros definidas anteriormente, quedan así:
+
+```asm
+#----------------------------------------------------------------
+#-- Implementacion de las palabras primitivas
+#----------------------------------------------------------------			
+	
+		
+	.globl do_1, do_add, do_point				
+					
+	.include "macros.h"
+	
+	.text			
+#---------------
+#-- Palabra 1	
+#--
+#-- Meter 1 en la pila (PUSH 1)
+#---------------
+
+do_1:
+      
+	#-- Guardar el 1 en la pila
+	PUSH_BYTE (1)
+	
+	#-- Hemos terminado
+	ret
+	
+#---------------
+#-- Palabra +
+#--
+#-- Obtener los dos ultimos elementos de la pila,
+#-- sumarlos y depositar el resultado en la pila
+#---------------
+do_add:
+
+	#-- Leer el primer elemento en t1
+	POP_T0
+	mv t1,t0
+	
+	#-- Leer segundo elemento
+	POP_T0
+	
+	#-- Realizar la suma
+	add t0, t0,t1
+	
+	#-- Guardar resultado en la pila
+	PUSH_T0
+	
+	#-- Hemos terminado
+	ret
+	
+#-------------------------
+#-- Palabra .
+#--
+#-- Sacar el ultimo elemento de la pila e
+#-- imprimirlo
+#-------------------
+do_point:
+	
+	#-- Sacar el elemento de la pila
+	POP_T0
+	
+	#-- Imprimirlo
+	PRINT_T0
+	
+	ret
+```
+
+Lo interesante es que ahora el programa principal, donde está nuestro programa "Forth compilado", es mucho más sencillo:
+
+```asm
+#--------------------------------------------------------------------
+#-- INTERPRETE DE FORTH. Version 3
+#--
+#--  Implementación en ensamblador del programa Forth:
+#--  1 1 + .
+#--
+#-- El resultado se imprime en la consola del simulador
+#-- Una vez completado, termina
+#--------------------------------------------------------------------
+
+	.include "macros.h"
+
+	.text
+
+	#-- Inicializar la pila
+	la sp, stack
+
+	#-- Programa Forth: 1 1 + .
+	jal do_1
+	jal do_1
+	jal do_add
+	jal do_point
+			
+	#-- Interprete de forth: Imprimir " ok"
+	PRINT_STRING ("  ok\n")
+	
+	#-- Terminar
+	EXIT
+		
+#---------------------------------
+#-- SEGMENTO DE DATOS
+#---------------------------------	
+	.data
+	
+   #-----------------------
+   #-- PILA
+   #----------------------	
+	.space 4
+stack:
+```
 
