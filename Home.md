@@ -929,3 +929,6 @@ También en el RARs, cuando se ejecuta en consola, para introducir 1 carácter h
 
 Pero por lo de más está funcionando...
 
+### Implementando store
+
+Listo! Ya lo tengo implementado en el ejemplo `10-store.s`. He aprovechado para hacer la pila de elementos de 32-bits, en vez de bytes, para poder almacenar direcciones y valores grandes
