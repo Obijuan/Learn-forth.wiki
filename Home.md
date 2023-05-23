@@ -980,3 +980,13 @@ Este es para cambiar el color a verde
 : green 27 emit 91 emit 51 emit 50 emit 109 emit ;
 ```
 
+Lo metemos en un único programa para utilizarlo más fácilmente
+
+```
+( Definiciones para secuencias ANSI )
+
+: home 27 emit 91 emit 72 emit ; 
+: cls 27 emit 91 emit 50 emit 74 emit home ;
+: green 27 emit 91 emit 51 emit 50 emit 109 emit ;
+
+```
