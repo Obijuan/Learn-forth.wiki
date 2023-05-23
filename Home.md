@@ -455,5 +455,5 @@ Lo interesante es que ahora el programa principal, donde está nuestro programa 
 stack:
 ```
 
-De esta forma, podemos ir definiendo TODAS las primitivas necesarias. En este enlace, hay una serie de artículos muy buenos sobre las implementaciones de Forth: [http://www.bradrodriguez.com/papers/]
+De esta forma, podemos ir definiendo TODAS las primitivas necesarias. En este enlace, hay una serie de artículos muy buenos sobre las implementaciones de Forth: [http://www.bradrodriguez.com/papers/](http://www.bradrodriguez.com/papers/)  
 
