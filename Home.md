@@ -459,3 +459,7 @@ De esta forma, podemos ir definiendo TODAS las primitivas necesarias. En este en
 
 En esta parte [MOVING FORTH Part 5: The Z80 Primitives](http://www.bradrodriguez.com/papers/moving5.htm) se explica una implementación para el Z80 de las primitivas. **Todas las primitivas** están definidas aquí:  [http://www.bradrodriguez.com/papers/camel80.txt](http://www.bradrodriguez.com/papers/camel80.txt)  
 
+En esta tabla están resumidas: [http://www.bradrodriguez.com/papers/glosslo.txt](http://www.bradrodriguez.com/papers/glosslo.txt)  
+
+
+
