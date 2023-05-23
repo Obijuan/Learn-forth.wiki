@@ -461,5 +461,135 @@ En esta parte [MOVING FORTH Part 5: The Z80 Primitives](http://www.bradrodriguez
 
 En esta tabla están resumidas: [http://www.bradrodriguez.com/papers/glosslo.txt](http://www.bradrodriguez.com/papers/glosslo.txt)  
 
+### Instrucciones de más alto nivel
+
+Vamos a definir una nueva instrucción: add3, que suma los 3 elementos que haya en la pila. Esta es la definición en Forth:
+
+```forth
+: add3 + + ;
+```
+
+Ahora creamos un programa nuevo que  usa esta nueva instrucción:
+
+```
+1 1 1 add3 .
+```
+
+El resultado en gforh es este:
+
+```forth
+$ gforth
+Gforth 0.7.3, Copyright (C) 1995-2008 Free Software Foundation, Inc.
+Gforth comes with ABSOLUTELY NO WARRANTY; for details type `license'
+Type `bye' to exit
+: add3 + + ;  ok
+1 1 1 add3 . 3  ok
+```
+
+Vamos a implementar ese programa en nuestro intérprete en ensamblador. Una posibilidad sería implementar `add3` directamente como una primitiva. Pero dado que add3 en realidad lo que hace es llamar dos veces a la operación de suma, lo vamos a definir de esa forma
+
+Add3 es ahora un subrutina intermedia, que llama a otras dos subrutinas. Por tanto, la direccion de retorno la tenemos que guardar en OTRA PILA (No es la pila de datos). Esta pila se llama `rstack` (return stack) y contiene las direcciones de retorno de las subrutinas superiores. Vamos a utilizar el registro s0 como puntero de esta pila
+
+La definimos así:
+
+```asm
+	.data
+	
+   #-----------------------
+   #-- PILA de Datos
+   #----------------------	
+	.space 4  #-- Tamaño 4 bytes
+stack:
+
+   #-----------------------
+   #-- PILA de retorno
+   #-- Elementos de 32 bits
+   #-----------------------
+   	.align 2  #-- Alinear a palabra
+        .space 16  #-- Tamaño: 4 palabras
+rstack:
+```
+
+El nuevo programa forth a ejecutar es este:
+
+```asm
+#-- Programa Forth: 1 1 1 add3 .
+	jal do_1
+	jal do_1
+	jal do_1
+	jal do_add3
+	jal do_point
+```
+
+Para que funcione hay que inicializar primero la pila de retorno:
+
+```asm
+	.text
+
+	#-- Inicializar la pila de datos
+	la sp, stack
+	
+	#-- Inicializar la pila de retorno
+	la s0, rstack
+```
+
+Y ahora hay que definir la función `do_add3`:
+
+```asm
+#--------------------------------
+#-- Palabras de nivel superior	
+#--------------------------------
+do_add3:
+	#-- Guardar direccion de retorno en la pila r
+	addi s0,s0,-4
+	sw ra, 0(s0)
+	
+	#-- Llamar a las palabras + +
+	jal do_add
+	jal do_add
+	
+	#-- Recuperar la direccion de retnor de la pila r
+	lw ra, 0(s0)
+	addi s0,s0,4
+
+	#-- Devolver control
+	ret	
+```
+
+El programa completo se encuentra en el fichero `04-add3-1-1-1.s`. Y al ejecutarlo desde la consola esto es lo que se obtiene:
+
+```asm
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-05-23
+$ ./run.sh 02-suma_1_1_1.s 
+3  ok
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-05-23
+$
+```
+
+### Refactorizando 04-add3-1-1-1.s
+
+Vamos a hacer lo mismo que antes... definir macros para las instrucciones más comunes. También nos llevamos `add3` al fichero `higher_level.s`
+
+Estas son las nuevas macros definidas:
+
+* **PUSH_RA**: Almacenar dirección de retorno en rstack
+
+```asm
+	#-- Guardar direccion de retorno en rstack
+	.macro PUSH_RA
+	  addi s0,s0,-4
+	  sw ra,0(s0)
+	.end_macro
+```
+
+* **POP_RA**: Recuperar la dirección de retorno de rstack
+
+```asm
+	#-- Repucerar direccion de retorno de rstack
+	.macro POP_RA
+	   lw ra,0(s0)
+	   addi s0,s0,4
+	.end_macro
+```
 
 
