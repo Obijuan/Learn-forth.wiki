@@ -661,5 +661,44 @@ Con esta filosofía, si se implementan las funciones primitivas necesarioas y la
 
 Voy a ecar un vistazo al código del libro "Moving forth"....
 
+La implementación comienza con este programa: [http://www.bradrodriguez.com/papers/camel80.txt](http://www.bradrodriguez.com/papers/camel80.txt). El programa principal es este...
+
+```z80
+; CP/M ENTRY POINT
+        org 100h
+reset:  ld hl,(6h)   ; BDOS address, rounded down
+        ld l,0       ;    = end of avail.mem (EM)
+        dec h        ; EM-100h
+        ld sp,hl     ;      = top of param stack
+        inc h        ; EM
+        push hl
+        pop ix       ;      = top of return stack
+        dec h        ; EM-200h
+        dec h
+        push hl
+        pop iy       ;      = bottom of user area
+        ld de,1      ; do reset if COLD returns
+        jp COLD      ; enter top-level Forth word
+```
+
+Lo importante de este código es que la palabra de alto nivel que se invoca es `COLD`. Al probarla desde gforth efectivamente el intérprete se reinicia... y buscando información efectivamente sirva para reiniciar el sistema...
+
+Voy a buscar la definición de COLD en el códig. En el listado anterior, de las primitivas NO está, porque claro, es una palabra de más alto nivel. Lo voy a buscar aquí: [http://www.bradrodriguez.com/papers/camel80h.txt](http://www.bradrodriguez.com/papers/camel80h.txt). Está definida justo al final:
+
+```z80
+;Z COLD     --      cold start Forth system
+;   UINIT U0 #INIT CMOVE      init user area
+;   80 COUNT INTERPRET       interpret CP/M cmd
+;   ." Z80 CamelForth etc."
+;   ABORT ;
+    head COLD,4,COLD,docolon
+        DW UINIT,U0,NINIT,CMOVE
+        DW LIT,80h,COUNT,INTERPRET
+        DW XSQUOTE
+        DB 35,'Z80 CamelForth v1.01  25 Jan 1995'
+        DB 0dh,0ah
+        DW TYPE,ABORT       ; ABORT never returns
+```
+
 
 
