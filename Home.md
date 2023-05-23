@@ -330,4 +330,6 @@ $
 
 ### Refactorizando 01-suma-1-1.s
 
+En las implementaciones de Forth hay muchas instrucciones que se repiten, y que tienen una semántica específica en el intérprete de Forth, por lo que se agrupan en MACROS. Vamos a definir macros para las diferentes partes
+
 
