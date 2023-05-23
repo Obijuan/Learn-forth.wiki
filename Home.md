@@ -309,7 +309,7 @@ Type `bye' to exit
 Para implementarlo con nuestro intérprete lo "compilados" a pelo, realizando las llamadas necesarias. En nuestro caso, el programa forth traducido sería este (el resto de la implementación será igual que en 01-suma-1-1.s:
 
 ```asm
-	#-- Programa Forth: 1 1 1 + .
+	#-- Programa Forth: 1 1 1 + + .
 	jal do_1
 	jal do_1
 	jal do_1
