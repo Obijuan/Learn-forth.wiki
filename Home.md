@@ -700,5 +700,6 @@ Voy a buscar la definición de COLD en el códig. En el listado anterior, de las
         DW TYPE,ABORT       ; ABORT never returns
 ```
 
+No soy capaz de entenderlo.... en fin... todavía me queda mucho por aprender...
 
 
