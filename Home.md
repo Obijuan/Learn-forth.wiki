@@ -989,4 +989,6 @@ Lo metemos en un único programa para utilizarlo más fácilmente
 : cls 27 emit 91 emit 50 emit 74 emit home ;
 : green 27 emit 91 emit 51 emit 50 emit 109 emit ;
 
+green
+cls
 ```
