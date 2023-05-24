@@ -993,3 +993,9 @@ green
 cls
 
 ```
+
+## 2023-05-24
+
+Sigo implementando palabras primitivas
+
+
