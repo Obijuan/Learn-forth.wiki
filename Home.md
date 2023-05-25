@@ -1002,5 +1002,16 @@ Sigo implementando palabras primitivas. Ya tengo todas las de comparación... La
 
 Sigo con más implementaciones de palabras primitivas
 
+He re-implementado la palabra LIT para introducir literales, y que sea más parecida a la implementación del Z80 de CamelForth. Ahora se hace en dos partes:
+
+* LIT  --> Llamada a la funcion do_lit
+* DW(3) --> Macro que inserta el numero 3 en el código
+
+En realidad, en el Rars no se puede insertar datos dentro del código, sin embargo he hecho un HACK temporal. El dato (de 20-bits como máximo) está en los 20-bits de mayor peso de a instrucción `lui`.
+
+¿Cómo sabe LIT cómo acceder a la constante? LIT es una llamada a la subrutina do_lit, que hace el trabajo. Bien, en ella sabemos que `ra` apunta a la siguiente instrucción a LIT, es decir, que ra contiene la dirección del literal. Basta con leer esa información y luego incrementar ra en 4 antes de retornar para que se ejecute la siguiente instrucción del Thread Forth
+
+Lo he implementado y FUNCIONA GENIAL!!!!
+
 
 
