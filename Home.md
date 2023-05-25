@@ -998,7 +998,9 @@ cls
 
 Sigo implementando palabras primitivas. Ya tengo todas las de comparación... Las que quedan de comparación no son primitiva, sino implementadas a partir de las otras. Lo implementaré más adelante... ahora me estoy centrando en la implementación en ensamblador
 
+## 2023-05-25
 
+Sigo con más implementaciones de palabras primitivas
 
 
 
