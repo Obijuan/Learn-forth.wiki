@@ -1015,4 +1015,4 @@ Lo he implementado y FUNCIONA GENIAL!!!!
 
 Ya tengo implementado también el Branch!!
 
-
+Ya tengo implementado el qbranch! Ya se pueden hacer saltos condicionales....
