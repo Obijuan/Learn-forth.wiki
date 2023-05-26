@@ -1040,5 +1040,42 @@ Antes de seguir con la implementación de palabras primitivas, voy a implementar
 
 https://github.com/jamesbowman/camelforth-z80/blob/main/og/cameltst.azm
 
+Ya tengo el `DUMP` !!!! Cómo mola!!!!
 
+Ahora ejecutamos este programa forth:
+
+```forth
+0 64 DUMP
+```
+
+Esto es lo obtenemos al ejecutarlo:
+
+```bash
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-05-26
+$ ./run.sh 64-dump.s 
+
+0000 17 21 00 00 13 01 01 02 17 24 00 00 13 04 84 03 
+0010 EF 00 C0 3A 37 00 00 00 EF 00 40 3A 37 00 04 00 
+0020 EF 00 40 77 17 25 00 00 13 05 05 03 93 08 40 00 
+0030 73 00 00 00 93 08 A0 00 73 00 00 00 93 02 10 00 
+ ok
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-05-26
+$
+```
+
+Se ha hecho un volcado desde la dirección 0. Para comprobar que el volcado es correcto se puede compara con el código que hay en el fichero `firmware.bin`:
+
+```bash
+$ hd -n 64 firmware.bin 
+00000000  17 21 00 00 13 01 01 02  17 24 00 00 13 04 84 03  |.!.......$......|
+00000010  ef 00 c0 3a 37 00 00 00  ef 00 40 3a 37 00 04 00  |...:7.....@:7...|
+00000020  ef 00 40 77 17 25 00 00  13 05 05 03 93 08 40 00  |..@w.%........@.|
+00000030  73 00 00 00 93 08 a0 00  73 00 00 00 93 02 10 00  |s.......s.......|
+00000040
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-05-26
+$
+```
+¡Es lo mismo! (Aunque con formato diferente)
+
+El intérprete ya empieza a funciona.... aunque todavía sin modo interactivo
 
