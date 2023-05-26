@@ -1030,5 +1030,7 @@ Empiezo por el ejemplo `51-branch.s` en el que re-implementamos branch, pero usa
 
 Lo he solucionado con un apaño muy cutre, pero que funciona. La literal de salto, en vez de contener la dirección a la que saltar, contiene directamente la instrucción j con la etiqueta del salto. Branch en realidad no hace nada ahora... simplemente retorna y la siguiente instrucción es el jump
 
+Ya está implementado el do-loop con este nuevo enfoque... es mucho más sencillo y funciona muy bien! ¡¡¡vaaaamos!!!
+
 
 
