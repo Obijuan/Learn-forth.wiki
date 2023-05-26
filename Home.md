@@ -1032,5 +1032,6 @@ Lo he solucionado con un apaño muy cutre, pero que funciona. La literal de salt
 
 Ya está implementado el do-loop con este nuevo enfoque... es mucho más sencillo y funciona muy bien! ¡¡¡vaaaamos!!!
 
+El comando +LOOP is igual a loop, pero incrementa el índice en n unidades, estando n en la pila. De momento lo voy a implementar de forma independiente a LOOP, pero hay mucho código que se podría reutilizar
 
 
