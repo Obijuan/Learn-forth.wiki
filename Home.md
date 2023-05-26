@@ -1016,3 +1016,14 @@ Lo he implementado y FUNCIONA GENIAL!!!!
 Ya tengo implementado también el Branch!!
 
 Ya tengo implementado el qbranch! Ya se pueden hacer saltos condicionales....
+
+## 2023-05-26
+
+Ya tengo las instrucciones DO - LOOP! por lo que ya se pueden hacer bucles... de momento el código tiene que estar compilado
+Lo que hace DO es inicializar el bucle. Se leen de la pila el límite y el índice y se guardan en la pila R, que se usa de manera interna. Loop se encarga de incrementar el índice y repetir si indice < limite. Para realizar la repetición se lee de la siguiente literal la dirección de la primera instrucción del bucle (el DO NO forma parte del bucle, es sólo para la inicializacion. Es la dirección siguiente a DO la que hay que usar)
+
+Para almacenar direcciones voy a hacer cambios. Para el branch voy a utilizar una literal diferente, que represente una dirección. Y por la limitación del RARs hay que guardara en dos instrucciones: lui y addi. La primera almacena los 20-bits de mayor peso. La siguiente los 12 de menor.
+
+Esto lo hago porque necesito poder utilizar directamente las etiquetas del ensamblador para definir los saltos, o de lo contrario habría que estar calculando a pelo la dirección... lo que es tedioso y propenso a errores. Voy a intentar una solución universal para el rars... para el gnu asm será más fácil...
+
+
