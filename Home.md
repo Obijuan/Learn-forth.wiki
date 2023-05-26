@@ -1028,5 +1028,7 @@ Esto lo hago porque necesito poder utilizar directamente las etiquetas del ensam
 
 Empiezo por el ejemplo `51-branch.s` en el que re-implementamos branch, pero usando las nuevas literales de direcciones, que llamaremos LIT_ADDR. Como argumento se le pasará LA ETIQUETA a donde realizar el salto... Voy a ver si lo consigo
 
+Lo he solucionado con un apaño muy cutre, pero que funciona. La literal de salto, en vez de contener la dirección a la que saltar, contiene directamente la instrucción j con la etiqueta del salto. Branch en realidad no hace nada ahora... simplemente retorna y la siguiente instrucción es el jump
+
 
 
