@@ -1026,4 +1026,7 @@ Para almacenar direcciones voy a hacer cambios. Para el branch voy a utilizar un
 
 Esto lo hago porque necesito poder utilizar directamente las etiquetas del ensamblador para definir los saltos, o de lo contrario habría que estar calculando a pelo la dirección... lo que es tedioso y propenso a errores. Voy a intentar una solución universal para el rars... para el gnu asm será más fácil...
 
+Empiezo por el ejemplo `51-branch.s` en el que re-implementamos branch, pero usando las nuevas literales de direcciones, que llamaremos LIT_ADDR. Como argumento se le pasará LA ETIQUETA a donde realizar el salto... Voy a ver si lo consigo
+
+
 
