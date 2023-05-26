@@ -1034,4 +1034,11 @@ Ya está implementado el do-loop con este nuevo enfoque... es mucho más sencill
 
 El comando +LOOP is igual a loop, pero incrementa el índice en n unidades, estando n en la pila. De momento lo voy a implementar de forma independiente a LOOP, pero hay mucho código que se podría reutilizar
 
+Ya tengo implementadas TODAS las palabras primitivas para la implementación de LOOPs y BRANCHES....
+
+Antes de seguir con la implementación de palabras primitivas, voy a implementar las palabras de prueba definidas en el archivo cameltst.azm. El camelforth está implementado (para z80) en este repositorio de github:
+
+https://github.com/jamesbowman/camelforth-z80/blob/main/og/cameltst.azm
+
+
 
