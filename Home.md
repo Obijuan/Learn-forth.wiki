@@ -1077,5 +1077,9 @@ $
 ```
 ¡Es lo mismo! (Aunque con formato diferente)
 
-El intérprete ya empieza a funciona.... aunque todavía sin modo interactivo
+El intérprete ya empieza a funcionar.... aunque todavía sin modo interactivo
+
+## 2023-05-28
+
+
 
