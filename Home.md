@@ -1088,6 +1088,11 @@ También tengo constantes (compiladas a mano) (docon)
 
 Ya tenemos variables compiladas a mano (dovar)
 
+La implementación de la palabra UINIT ha sido complicada. Esta palabra devuelve la dirección de memoria donde están los valores iniciales de la zona de usuario: Fin del diccionario, dirección de la última palabra del diccionario, etc...
+
+Hay que meterla en el segmento de datos, ya que tiene en total 9 palabras (de 4bytes). El problema está que hay que llamar a docreate... y como estamos en el segmento de dato el RARs NO ENSAMBLA... por ello hay que meter las instrucciones en ensamblador a pelo...
+También la dirección de docreate (dovar) tiene que estar fija... la hemos llevado a la parte inferior del segmento de codigo (en la dirección 4)
+
 
 
 Ya
