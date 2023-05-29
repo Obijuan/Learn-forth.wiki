@@ -1082,4 +1082,12 @@ El intérprete ya empieza a funcionar.... aunque todavía sin modo interactivo
 ## 2023-05-28
 
 Ya tengo implementados todos los ejemplos de test (fichero cameltst.azm)
+También tengo constantes (compiladas a mano) (docon)
 
+## 2023-05-29
+
+Ya tenemos variables compiladas a mano (dovar)
+
+
+
+Ya
