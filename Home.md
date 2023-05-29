@@ -1094,3 +1094,5 @@ Hay que meterla en el segmento de datos, ya que tiene en total 9 palabras (de 4b
 También la dirección de docreate (dovar) tiene que estar fija... la hemos llevado a la parte inferior del segmento de codigo (en la dirección 4)
 
 He empezado a implementar la palabra COLD, que es la primera que se ejecuta... para ello necesito implementar CMOVE.. así que voy a aprovechar para implementar las palabras relacionadas con el movimiento de bytes en la memoria
+
+El FILL ya está operativo...
