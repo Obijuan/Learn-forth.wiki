@@ -1095,4 +1095,5 @@ También la dirección de docreate (dovar) tiene que estar fija... la hemos llev
 
 He empezado a implementar la palabra COLD, que es la primera que se ejecuta... para ello necesito implementar CMOVE.. así que voy a aprovechar para implementar las palabras relacionadas con el movimiento de bytes en la memoria
 
-El FILL ya está operativo...
+El FILL ya está operativo...  y también el CMOVE
+
