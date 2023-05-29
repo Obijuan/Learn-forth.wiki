@@ -1097,3 +1097,4 @@ He empezado a implementar la palabra COLD, que es la primera que se ejecuta... p
 
 El FILL ya está operativo...  y también el CMOVE
 
+Ya tengo TYPE! Ya puedo imprimir cadenas literales!!!
