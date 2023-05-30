@@ -1098,3 +1098,13 @@ He empezado a implementar la palabra COLD, que es la primera que se ejecuta... p
 El FILL ya está operativo...  y también el CMOVE
 
 Ya tengo TYPE! Ya puedo imprimir cadenas literales!!!
+
+## 2023-05-30
+
+Estoy empezando a trabajar en las conversiones. Estaban ocurriendo bastantes fallos, hasta que me he dado cuenta de que en forth los números dobles ocupan 2 células en memoria! El orden de almacenamiento es primero la célula de menor peso, y luego la de mayor (la de mayor en el TOS). De momento voy a utilizar el riscv como si fuese sólo de 16.... así que simularemos los números dobles como dos células (cada una de 32-bits), pero la de mayor peso hay que asegurarse que siempre sea 0 ó -1 (todo a unos) si es negativo... 
+
+Cuando entienda bien el funcionamiento, lo podré implementar usando sólo 1 célula de 32-bits...
+
+Así que ahora toca rehacer todas las operaciones con dobles con este nuevo enfoque...
+
+
