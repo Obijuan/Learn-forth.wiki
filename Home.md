@@ -1125,3 +1125,8 @@ Ya tengo implementada la palabra .S (DOTS). Madre mía... me ha gustado un huevo
 
 En esta web está definido el estandar de forth: http://lars.nocrew.org/forth2012/  
 Me la tengo que leer para tener un conocimiento más profundo
+
+Aquí hay un programa de test en forth... lo tengo que estudiar:
+
+http://www.forth200x.org/tests/ttester.fs
+
