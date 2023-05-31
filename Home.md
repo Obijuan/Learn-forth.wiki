@@ -1121,3 +1121,4 @@ Parece que está funcionando... el problema es que ahora las direcciones son may
 Tengo que asegurarme que todo está funcionando bien con las nuevas direcciones   
 Por otro lado, el problema del tamaño ya se ha solucionado... el programa actual ocupa más de 4K y ensambla sin problemas
 
+Ya tengo implementada la palabra .S (DOTS). Madre mía... me ha gustado un huevo.. he tenido que solucionar muchísimos bugs... pero ya está....
