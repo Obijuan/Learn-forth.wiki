@@ -1114,3 +1114,10 @@ Implementadas las palabras de cambio de base HEX y DECIMAL
 Joder... el RARs se me queda pequeño. Estoy usando el modelo de memoria pequeño, en el que el código se sitúa en la dirección 0. La dirección más alta es 0xFFC, es decir, 4KB...Y ya he llegado a ese límite....
 
 Tendré que pasar a otro modelo... pero joder... tengo direcciones cableadas... va a ser complicado
+
+ok... ya tengo una primera solución... usando saltos largos (meter en el registro t0 la dirección a la que saltar y llamar  jalr)
+
+Parece que está funcionando... el problema es que ahora las direcciones son mayores de 16-bits y la depuracińo se complica
+Tengo que asegurarme que todo está funcionando bien con las nuevas direcciones   
+Por otro lado, el problema del tamaño ya se ha solucionado... el programa actual ocupa más de 4K y ensambla sin problemas
+
