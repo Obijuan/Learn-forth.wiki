@@ -1111,3 +1111,6 @@ Así que ahora toca rehacer todas las operaciones con dobles con este nuevo enfo
 
 Implementadas las palabras de cambio de base HEX y DECIMAL
 
+Joder... el RARs se me queda pequeño. Estoy usando el modelo de memoria pequeño, en el que el código se sitúa en la dirección 0. La dirección más alta es 0xFFC, es decir, 4KB...Y ya he llegado a ese límite....
+
+Tendré que pasar a otro modelo... pero joder... tengo direcciones cableadas... va a ser complicado
