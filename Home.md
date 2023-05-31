@@ -1107,4 +1107,7 @@ Cuando entienda bien el funcionamiento, lo podré implementar usando sólo 1 cé
 
 Así que ahora toca rehacer todas las operaciones con dobles con este nuevo enfoque...
 
+## 2023-05-31
+
+Implementadas las palabras de cambio de base HEX y DECIMAL
 
