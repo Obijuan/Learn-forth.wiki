@@ -1138,4 +1138,10 @@ En cualquier caso, necesito una palabra forth para detectar si una dirección es
 
 Voy a apovechar para hacer este programa en gforth... y luego lo paso al risv-forth
 
+Dese gforth se añade un archivo (por ejemplo `align.fs`) con este comando:
+
+```forth
+S" align.fs" included
+```
+
 
