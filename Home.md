@@ -1130,3 +1130,12 @@ Aquí hay un programa de test en forth... lo tengo que estudiar:
 
 http://www.forth200x.org/tests/ttester.fs
 
+## 2023-06-2
+
+Estoy implementando la palabra INTERPRET y sus palabras de las que depende. Con la palabra NFA>CFA me encuentro con el problema de la alineación. NFA es un campo de bytes y tras él está la palabra (alinada) con la dirección del código (o directamente con el código, según que se use RARs o GNU...)
+
+En cualquier caso, necesito una palabra forth para detectar si una dirección está alineada o no.  Y si no está alinearla, obtener la direccion alineada... vamos... una palabra que convierta una dirección en su alineada (si ya está alineada se deja como está...)
+
+Voy a apovechar para hacer este programa en gforth... y luego lo paso al risv-forth
+
+
