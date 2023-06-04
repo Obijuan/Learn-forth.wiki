@@ -1240,6 +1240,9 @@ $
 
 Es el momento de llevarse el diccionario a un fichero separado: `dicctionary.s`... Listo!!!
 
+Ahora tengo que ir metiendo poco a poco todas las palabras en el diccionario. La siguiente será `+` para comprobar que está funcionando todo
+
+
 
 
 
