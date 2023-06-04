@@ -1189,3 +1189,30 @@ Está página está muy bien:
 
 https://forth-standard.org/
 
+## 2023-06-4
+
+Ya tengo el primer ejemplo interactivo! De momento sólo lo he probado con números de un dígito. Tras el "ok" se imprime la pila, y se puede ver cómo efectivamente va a umentando al introducir números
+
+El ejemplo es `153-quit.s`
+
+Este es un ejemplo de uso:
+
+```bash
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-04
+$ ./run.sh 153-quit.s 
+Z80 CamelForth v1.01  25 Jan 1995
+3
+ ok 
+3 
+5
+ ok 
+3 5 
+7
+ ok 
+3 5 7 
+9
+ ok 
+3 5 7 9 
+```
+
+Ahora es cuando se empiezan a a ver los resultados, y la cosa se pone interesante
