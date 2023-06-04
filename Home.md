@@ -1238,3 +1238,6 @@ BYE
 $
 ```
 
+Es el momento de llevarse el diccionario a un fichero separado: `dicctionary.s`
+
+
