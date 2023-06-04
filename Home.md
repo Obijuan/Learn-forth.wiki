@@ -1219,3 +1219,22 @@ Ahora es cuando se empiezan a a ver los resultados, y la cosa se pone interesant
 
 Tengo que empezar a meter palabras en el diccionario. La primera que voy a meter es bye, y probar a salir del modo interactivo...
 
+Ya tengo el 'BYE' en el diccionario! mi primera palabra interactiva!!! Y FUNCIONA!!!
+
+Ejemplo: `154-bye.s`
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-04
+$ ./run.sh 154-bye.s 
+Z80 CamelForth v1.01  25 Jan 1995
+5
+ ok 
+5 
+7
+ ok 
+5 7 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-04
+$
+```
+
