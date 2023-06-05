@@ -1219,7 +1219,7 @@ Ahora es cuando se empiezan a a ver los resultados, y la cosa se pone interesant
 
 Tengo que empezar a meter palabras en el diccionario. La primera que voy a meter es bye, y probar a salir del modo interactivo...
 
-Ya tengo el 'BYE' en el diccionario! mi primera palabra interactiva!!! Y FUNCIONA!!!
+Ya tengo el `BYE` en el diccionario! mi primera palabra interactiva!!! Y FUNCIONA!!!
 
 Ejemplo: `154-bye.s`
 
@@ -1241,6 +1241,8 @@ $
 Es el momento de llevarse el diccionario a un fichero separado: `dicctionary.s`... Listo!!!
 
 Ahora tengo que ir metiendo poco a poco todas las palabras en el diccionario. La siguiente será `+` para comprobar que está funcionando todo
+
+## 2023-06-5
 
 
 
