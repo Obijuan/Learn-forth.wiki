@@ -1244,7 +1244,27 @@ Ahora tengo que ir metiendo poco a poco todas las palabras en el diccionario. La
 
 ## 2023-06-5
 
+Ya he ejecutado la primera instrucción interpretada: La suma....
 
+```bash
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-05
+$ ./run.sh 156-plus.s 
+Z80 CamelForth v1.01  25 Jan 1995
+1 1 +
+ ok 
+2 
+3 5 +
+ ok 
+2 8 
++
+ ok 
+10 
+bye
+ bye?
+ok 
 
-
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-05
+$
+```
 
