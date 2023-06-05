@@ -1246,7 +1246,7 @@ Ahora tengo que ir metiendo poco a poco todas las palabras en el diccionario. La
 
 Ya he ejecutado la primera instrucción interpretada: La suma.... El ejemplo está en `156-plus.s`
 
-```bash
+```forth
 obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-05
 $ ./run.sh 156-plus.s 
 Z80 CamelForth v1.01  25 Jan 1995
