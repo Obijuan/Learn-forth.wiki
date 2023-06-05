@@ -1244,7 +1244,7 @@ Ahora tengo que ir metiendo poco a poco todas las palabras en el diccionario. La
 
 ## 2023-06-5
 
-Ya he ejecutado la primera instrucción interpretada: La suma....
+Ya he ejecutado la primera instrucción interpretada: La suma.... El ejemplo está en `156-plus.s`
 
 ```bash
 obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-05
