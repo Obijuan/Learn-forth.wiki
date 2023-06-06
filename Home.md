@@ -1298,5 +1298,22 @@ A partir de la dirección `0x100100c8` está la nueva entrada correspondiente a 
 
 El siguiente paso es quitar la palabra `.S` e irla creando poco a poco, para comprobar que entiendo perfectamente todo. Con eso ya podemos crear la palabra `CREATE`
 
+Listo! La palabra ".S" NO está en el diccionario, pero se mete en tiempo de ejecución en el ejemplo `163-create.s`. Primero se mete y luego se pasa al modo interactivo para comprobarlo:
 
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-06
+$ ./run.sh 167-create.s 
+Z80 CamelForth v1.01  25 Jan 1995
+
+0x100100c8 
+00C8 C1 00 01 10 00 02 2E 53 AC 0F 40 00 00 00 00 00 
+ ok
+1 2 3
+ ok 
+.S
+ 1 2 3 ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-06
+$ 
+```
 
