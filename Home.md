@@ -1328,4 +1328,15 @@ Voy a intentar primero que funcione esto:
 
 Es simplemente una llamada a la palabra `.`. 
 
+Ya lo llevo bastante avanzado, pero tengo un probelma que resolver: Tengo que generar el código máquina de la instrucción li t0,direccion
+
+Pero como direccion es de 32 bits, esto hay que descomponerlo a su vez en dos instrucciones: lui y addi... tengo que estudiarlo...
+Tengo una solución, pero no es eficiente. De momento la voy a implementar y cuando funcione todo bien, lo voy mejorando... Este es el código para guardar un valor de 32-bits en un registros (Ejemplo con el valor 0x12345FEC
+
+```asm
+lui t1,0x12345  #-- 20-bits de mayor peso
+lui t0,0xFEC    #-- 12-bits de menor peso
+srli t0,t0,12   #-- Desplazar 12-bits a la derecha
+or t1,t1,t0     #-- Unir
+```
 
