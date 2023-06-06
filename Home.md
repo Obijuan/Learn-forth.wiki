@@ -1340,3 +1340,4 @@ srli t0,t0,12   #-- Desplazar 12-bits a la derecha
 or t1,t1,t0     #-- Unir
 ```
 
+El siguiente problema es que hay que crear el código máquina de esas instrucciones directamente...
