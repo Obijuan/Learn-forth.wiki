@@ -1319,3 +1319,13 @@ $
 
 Llegó el momento de implementar `:` para crear definiciones interactivamente...
 
+Voy a intentar primero que funcione esto:
+
+```forth
+: .. . ;
+```
+```
+
+Es simplemente una llamada a la palabra `.`. 
+
+
