@@ -1267,4 +1267,36 @@ BYE
  obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-05
 $
 ```
+## 2023-06-6
+
+Estoy empezando con el diccionario... Lo primero que voy a hacer es crear una entrada del diccionario para la palabra ".S". Primero la creo "manualmente" y compruebo que funciona
+
+```forth
+$ ./run.sh 166-create.s 
+Z80 CamelForth v1.01  25 Jan 1995
+1 2 3
+ ok 
+.S
+ 1 2 3 ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-06
+$
+```
+
+Ahora hago un volcado del diccionario:
+
+```bash
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-06
+$ ./run.sh 166-create.s 
+Z80 CamelForth v1.01  25 Jan 1995
+0x100100cd 0x100100c8 
+00C8 C1 00 01 10 00 02 2E 53 E4 0F 40 00 00 00 00 00 
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-06
+$
+```
+A partir de la dirección `0x100100c8` está la nueva entrada correspondiente a `.S`
+
+El siguiente paso es quitar la palabra `.S` e irla creando poco a poco, para comprobar que entiendo perfectamente todo. Con eso ya podemos crear la palabra `CREATE`
+
+
 
