@@ -1408,3 +1408,35 @@ Z80 CamelForth v1.01  25 Jan 1995
 obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-07
 $ 
 ```
+
+En el ejemplo `174-create.s` se crear la palabra `..` que simplemente llama a `.S`:
+
+```bash
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-07
+$ ./run.sh 174-create.s 
+Z80 CamelForth v1.01  25 Jan 1995
+
+0x100100c8  Link: 0x100100c1 
+0x100100cc  Inmd: 0 
+0x100100cd  NLen: 2 
+0x100100ce  Name: .S
+0x100100d0  CFA:  0x00400fa8 
+
+
+0x100100d4  Link: 0x100100cd 
+0x100100d8  Inmd: 0 
+0x100100d9  NLen: 2 
+0x100100da  Name: ..
+0x100100dc  CFA:  0x00400fa8 
+
+ ok
+1 2 3 4
+ ok 
+..
+ 1 2 3 4 ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-07
+$ 
+```
+
+Todo parece funcionar bien, pero hay un bug... Si cambio el nombre y por ejemplo lo amplío a 3 bytes: `...` algo peta... tengo que encontrar el error
