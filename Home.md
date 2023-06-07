@@ -1470,3 +1470,27 @@ BYE
  obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-07
 $ 
 ```
+
+He creado la palabra `.WCODE` para mostrar el código máquina de una palabra. Ejemplo: `176-dotwcode.s`
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-07
+$ ./run.sh 176-dotwcode.s 
+Z80 CamelForth v1.01  25 Jan 1995
+
+0x100100d4  Link: 0x100100cd 
+0x100100d8  Inmd: 0 
+0x100100d9  NLen: 3 
+0x100100da  Name: NOP
+0x100100e0  CFA:  0x00401bd0 
+
+0x00401bd0 : 0xffc40413 
+0x00401bd4 : 0x00142023 
+0x00401bd8 : 0x00042083 
+0x00401bdc : 0x00440413 
+0x00401be0 : 0x00008067 
+ ok
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-07
+$
+```
+
