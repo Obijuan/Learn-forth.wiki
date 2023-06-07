@@ -1341,3 +1341,56 @@ or t1,t1,t0     #-- Unir
 ```
 
 El siguiente problema es que hay que crear el código máquina de esas instrucciones directamente...
+
+## 2023-06-7
+
+La compilación no es trivial, se está complicando. Así que para depurar mejor, voy a empezar primero por implementar la palabra `WORDS` para visualizar todas las que hay en el diccionario
+
+De momento las que hay se han compilado a mano. Este es el resultado (ejemplo `173-words.s`)
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-07
+$ ./run.sh 172-words.s 
+Z80 CamelForth v1.01  25 Jan 1995
+.S . + BYE lit EXIT  ok
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-07
+$ 
+```
+
+La palabra mínima sería la nula: que no hace nada, simplemente retorna. La definimos así:
+
+```forth
+: NULL ;
+```
+
+Si la implementamos directamente el resultado sería este:
+
+```asm
+do_null:
+  DOCOLON
+  EXIT
+```
+
+Y la estructura del diccionario así:
+
+```asm
+#-- Palabra 6
+    .align 2
+    .word link5
+    .byte 0
+lastword:
+link6:
+    .byte 4
+    .ascii "NULL"
+    .word do_null  #-- CFA
+```
+
+Primero vamos a completar la palabra `CREATE` que crea esta cabecera con un CFA en blanco. De hecho se puede meter guardar un valor especial para diferenciarlo (-1 por ejemplo)
+
+Voy a hacer palabras de utilidad para mostrar información del diccionario sobre la palabra actual, y poder navegar fácilmente entre los diferentes campos, para hacer las pruebas
+
+La primera que voy a implementar es `.WINFO`: Imprimir información de la palabra. Recibo como argumento la dirección de una palabra e imprime TODA su información
+
+
+
+
