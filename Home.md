@@ -1440,3 +1440,33 @@ $
 ```
 
 Todo parece funcionar bien, pero hay un bug... Si cambio el nombre y por ejemplo lo amplío a 3 bytes: `...` algo peta... tengo que encontrar el error
+
+Listo! ya se crean nombres de cualquier longitud y funciona... Este es el ejemplo que antes no funcionaba y ahora sí (`175-create.s`)
+
+```bash
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-07
+$ ./run.sh 175-create.s 
+Z80 CamelForth v1.01  25 Jan 1995
+
+0x100100c8  Link: 0x100100c1 
+0x100100cc  Inmd: 0 
+0x100100cd  NLen: 2 
+0x100100ce  Name: .S
+0x100100d0  CFA:  0x00400fb0 
+
+0x100100d4  Link: 0x100100cd 
+0x100100d8  Inmd: 0 
+0x100100d9  NLen: 3 
+0x100100da  Name: ...
+0x100100e0  CFA:  0x00400fb0 
+
+0x100100e4 
+ ok
+1 2 3 4 5
+ ok 
+...
+ 1 2 3 4 5 ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-07
+$ 
+```
