@@ -1391,6 +1391,20 @@ Voy a hacer palabras de utilidad para mostrar información del diccionario sobre
 
 La primera que voy a implementar es `.WINFO`: Imprimir información de la palabra. Recibo como argumento la dirección de una palabra e imprime TODA su información
 
+Ya está implementada la palabra `.dotwinfo`. Este es el resultado:
 
+```
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-07
+$ ./run.sh 173-dotwinfo.s 
+Z80 CamelForth v1.01  25 Jan 1995
 
+0x100100c8  Link: 0x100100c1 
+0x100100cc  Inmd: 0 
+0x100100cd  NLen: 2 
+0x100100ce  Name: .S
+0x100100d0  CFA:  0x00400f90 
 
+ ok
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-07
+$ 
+```
