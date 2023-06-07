@@ -1393,7 +1393,7 @@ La primera que voy a implementar es `.WINFO`: Imprimir información de la palabr
 
 Ya está implementada la palabra `.dotwinfo`. Este es el resultado:
 
-```
+```bash
 obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-07
 $ ./run.sh 173-dotwinfo.s 
 Z80 CamelForth v1.01  25 Jan 1995
