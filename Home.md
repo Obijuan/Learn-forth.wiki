@@ -1524,3 +1524,34 @@ Hay algo mal...
 
 Igual pruebo a ejecutar directamente una llamada a dovar.. no se ... tengo que pensarlo
 
+Ya tengo una primera solución. NO es muy óptima (todavía). Pero primero hay que hacer que funcione. La solución es meterlo en el código. En el código se almacena la variable y se llama a dovar. dovar lo que hace es leer la variable y meterla en la pila. Tiene mucha sobrecarga, pero de momento es la solución
+
+De momento para que funcione la función dovar tiene que estar en la dirección fija 0x00400004
+
+Esto es lo que ocurre al ejecuar el ejemplo anterior:
+
+```bash
+Z80 CamelForth v1.01  25 Jan 1995
+
+0x100100f4  Link: 0x100100e9 
+0x100100f8  Inmd: 0 
+0x100100f9  NLen: 01
+0x100100fa  Name: A
+0x100100fc  CFA:  0x10010100 
+0x10010100 : 0xffc40413 
+0x10010104 : 0x00142023 
+0x10010108 : 0x004002b7 
+0x1001010c : 0x00428293 
+0x10010110 : 0x000280e7 
+0x10010114 : 0x00000000 
+ ok
+A
+ ok 
+.S
+ 268501268 ok 
+``` 
+
+La dirección que hay en la pila es ahora `0x10010114` (268501268) que efectivamente es la de la variable A
+
+El siguiente paso es hacerlo automáticamente, desde un programa... Eso es lo que hace la palabra VARIABLE
+
