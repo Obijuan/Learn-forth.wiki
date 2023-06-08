@@ -1598,4 +1598,35 @@ BYE
  obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-08
 $ 
 ```
+He implementado la constante ESC (con valor 0xCAFE) de forma manual. Se prueba en este ejemplo: `188-constant.s`
+
+```bash
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-08
+$ ./run.sh 189-constant.s 
+Z80 CamelForth v1.01  25 Jan 1995
+
+0x10010118  Link: 0x100100f9 
+0x1001011c  Inmd: 0 
+0x1001011d  NLen: 03
+0x1001011e  Name: ESC
+0x10010124  CFA:  0x10010128 
+0x10010128 : 0xffc40413 
+0x1001012c : 0x00142023 
+0x10010130 : 0x004002b7 
+0x10010134 : 0x01c28293 
+0x10010138 : 0x000280e7 
+0x1001013c : 0x0000cafe 
+0x10010140 : 0x00000000 
+ ok
+ESC
+ ok 
+.S
+ 51966 ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-08
+$ 
+```
+
+El valor `51966` es `0xCAFE`
+
 
