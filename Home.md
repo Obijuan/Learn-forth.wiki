@@ -1493,4 +1493,34 @@ Z80 CamelForth v1.01  25 Jan 1995
 obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-07
 $
 ```
+## 2023-06-08
+
+Estoy empezando a implementar las variables. La coa de momento no funciona, hay que depurar... Estoy probando el ejemplo `186-variable.s`. En el diccionario está metida la Variable A (Su dirección es la siguiente al campo CFA). Al ejecutar el ejemplo se muestra la información en la consola de la palabra A, y se pasa al modo interactivo:
+
+```bash
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-08
+$ ./run.sh 186-variable.s 
+Z80 CamelForth v1.01  25 Jan 1995
+
+0x100100f4  Link: 0x100100e9 
+0x100100f8  Inmd: 0 
+0x100100f9  NLen: 01
+0x100100fa  Name: A
+0x100100fc  CFA:  0x0040008c 
+
+ ok 
+A
+ ok 
+.S
+ 4200388 ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-08
+$ 
+```
+
+La dirección de la variale debería ser `0x10010100` (la siguiente a 0x100100fc) pero es `0x4017c4` (4200388)
+
+Hay algo mal...
+
+Igual pruebo a ejecutar directamente una llamada a dovar.. no se ... tengo que pensarlo
 
