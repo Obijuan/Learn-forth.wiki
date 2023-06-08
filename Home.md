@@ -1555,3 +1555,47 @@ La dirección que hay en la pila es ahora `0x10010114` (268501268) que efectivam
 
 El siguiente paso es hacerlo automáticamente, desde un programa... Eso es lo que hace la palabra VARIABLE
 
+En el ejemplo `187-variable-B.s` ya está solucionado:
+
+```bash
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-08
+$ ./run.sh 187-variable-B.s 
+Z80 CamelForth v1.01  25 Jan 1995
+
+0x100100f4  Link: 0x100100e9 
+0x100100f8  Inmd: 0 
+0x100100f9  NLen: 01
+0x100100fa  Name: A
+0x100100fc  CFA:  0x10010100 
+0x10010100 : 0xffc40413 
+0x10010104 : 0x00142023 
+0x10010108 : 0x004002b7 
+0x1001010c : 0x00428293 
+0x10010110 : 0x000280e7 
+0x10010114 : 0x00000000 
+
+0x10010118  Link: 0x100100f9 
+0x1001011c  Inmd: 0 
+0x1001011d  NLen: 01
+0x1001011e  Name: B
+0x10010120  CFA:  0x10010124 
+0x10010124 : 0xffc40413 
+0x10010128 : 0x00142023 
+0x1001012c : 0x004002b7 
+0x10010130 : 0x00428293 
+0x10010134 : 0x000280e7 
+0x10010138 : 0x00000000 
+ ok
+B
+ ok 
+.S
+ 268501304 ok 
+A
+ ok 
+.S
+ 268501304 268501268 ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-08
+$ 
+```
+
