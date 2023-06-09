@@ -1641,5 +1641,34 @@ Donde la palabra `--` está implementada de manera manual y lo que hace es pinta
 
 Primero lo implementamos todo manualmente y lo probamos
 
+Ya tengo el ejemplo: `193-test.s`. La palabra TEST está metida en el diccionario. Primero se hace un volcado de esta palabra del diccionario junto a su código máquina. Luego se pasa al modo interactivo y se comprueba que funciona: se dibuja una línea
+
+
+```bash
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-09
+$ ./run.sh 193-test.s 
+Z80 CamelForth v1.01  25 Jan 1995
+
+0x10010158  Link: 0x10010151 
+0x1001015c  Inmd: 0 
+0x1001015d  NLen: 04
+0x1001015e  Name: TEST
+0x10010164  CFA:  0x00401e48 
+0x00401e48 : 0xffc40413 
+0x00401e4c : 0x00142023 
+0x00401e50 : 0xfa5ff0ef 
+0x00401e54 : 0x00042083 
+0x00401e58 : 0x00440413 
+0x00401e5c : 0x00008067 
+0x00401e60 : 0xcafebaca 
+
+ ok 
+TEST
+ -----
+ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-09
+$ 
+```
 
 
