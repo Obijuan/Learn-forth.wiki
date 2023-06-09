@@ -1945,3 +1945,8 @@ BYE
 $ 
 ```
 Ahora ya sí que sí... con esto ya pasamos a otro nivel... voy a consolidarlo!
+
+**NOTA RECORDATORIO**: Este link de sectorforth es MUY BUENO!! Mirar el código!!!
+
+https://github.com/cesarblum/sectorforth
+
