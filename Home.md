@@ -1998,3 +1998,31 @@ El problema principal es que no tenía definida la palabra `;` como INMEDIATA (e
 
 Otro problema que tenía es que estaba usando el nombre de palabra A, que YA ESTABA DEFINIDO EN EL DICCIONARIO, y por eso no se asignaba el nombre...
 
+He estado haciendo más pruebas... y ¡ES LA LECHE! Ya puedo definir mis propias palabras!!!!!!  Ahora es cuando es potente!!!!!!!
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-09
+$ ./run.sh 200-T.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+1 2 3 4 5 
+ ok 
+.S
+ 1 2 3 4 5 ok 
+: T .S ;
+ ok 
+T
+ 1 2 3 4 5 ok 
+: T2 T ;
+ ok 
+T2
+ 1 2 3 4 5 ok 
+: T3 T2 T2 T2 ;
+ ok 
+T3
+ 1 2 3 4 5 1 2 3 4 5 1 2 3 4 5 ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-09
+$ 
+```
+He definido palabras a varios niveles... unas llamando a otras... y funciona muy bien! Forth es la leche!
