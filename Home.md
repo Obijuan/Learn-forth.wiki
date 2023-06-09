@@ -1631,4 +1631,15 @@ El valor `51966` es `0xCAFE`
 
 ## 2023-06-09
 
+El objetivo de hoy es lograr generar la primera palabra compilada. Su definicion será esta:
+
+```
+: TEST -- ;
+```
+
+Donde la palabra `--` está implementada de manera manual y lo que hace es pintar una línea de algunos caracteres. Es decir, TEST pinta una linea llamando a `--`. Lo que me interesa es el código de `TEST` que está formado por la llamada a docolon, el jal a línea y por último el exit
+
+Primero lo implementamos todo manualmente y lo probamos
+
+
 
