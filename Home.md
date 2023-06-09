@@ -1753,4 +1753,150 @@ BYE
 $ 
 ```
 
+En el siguiente ejemplo vamos a llamar a `do_line` pero directamente usando su dirección: `0x40201C`
 
+El código es este:
+
+```asm
+    #-- Meter la direccion "cableada" de line en t0
+    li t0, 0x40201C
+
+    #-- Saltar a esa rutina
+    jalr ra,t0,0
+```
+
+Y desde el RARS funciona bien:
+
+```bash
+Z80 CamelForth v1.01  25 Jan 1995
+
+
+0x10010158  Link: 0x10010151 
+0x1001015c  Inmd: 0 
+0x1001015d  NLen: 05
+0x1001015e  Name: TEST3
+0x10010164  CFA:  0x004020a8 
+0x004020a8 : 0xffc40413 
+0x004020ac : 0x00142023 
+0x004020b0 : 0x004022b7 
+0x004020b4 : 0x01c28293 
+0x004020b8 : 0x000280e7 
+0x004020bc : 0x00042083 
+0x004020c0 : 0x00440413 
+-----
+ ok
+TEST3
+ -----
+ok 
+BYE
+ 
+-- program is finished running (0) --
+```
+
+Ahora pasamos a la siguiente versión: TEST4. La idea es ahora dividir la dirección en dos partes: Una alta de 20-bits y otra baja de 12-bits:
+
+0x0040201c = 0x00402 y 0x01C
+
+Cada trozo de dirección está en un registro diferente:  t1 = 0x00402000 (parte alta). t0 = 0x01C (parte baja)
+
+Esa dirección la calculamos con este código:
+
+```
+    lui t1, 0x00402    #-- t1= parte alta: 0x00402000
+    li t0, 0x01C       #-- t0= parte baja: 0x0000001C
+
+    #-- Creamos la direccion comple uniendo ambas con or
+    or t0, t1, t0
+
+    #-- Saltar a esa rutina
+    jalr ra,t0,0
+```
+
+Comprobamos y funciona... (en el rars)
+
+```bash
+Z80 CamelForth v1.01  25 Jan 1995
+
+
+0x10010158  Link: 0x10010151 
+0x1001015c  Inmd: 0 
+0x1001015d  NLen: 05
+0x1001015e  Name: TEST4
+0x10010164  CFA:  0x004020c8 
+0x004020c8 : 0xffc40413 
+0x004020cc : 0x00142023 
+0x004020d0 : 0x00402337 
+0x004020d4 : 0x01c00293 
+0x004020d8 : 0x005362b3 
+0x004020dc : 0x000280e7 
+0x004020e0 : 0x00042083 
+-----
+ ok
+TEST4
+ -----
+ok 
+BYE
+ 
+-- program is finished running (0) --
+```
+
+Este código tiene un problema. Al usar li para cargar los  12-bits de menor peso, se hace una extensión de signo (porque li es el realidad un andi). Con esta dirección no ocurre nada, pero si por ejemplo los 12-bits de menor peso tuviesen el bit más significativo a 1 (como por ejemplo con 0xF01), entonces lo trata como un número negativo y extiende el signo... el or entre t1 y t0 ya no funcionaría
+
+Para evitar eso hay que cargar el valor en t0 usando dos instrucciones: lui y luego un shift a la derecha:
+
+```asm
+ lui t1, 0x00402    #-- t1= parte alta: 0x00402000
+    lui t0, 0x01C      #-- t0= parte baja: 0x0000001C
+    srli t0, t0, 12    #---    Desplazar 12 bits a la derecha
+
+    #-- Creamos la direccion comple uniendo ambas con or
+    or t0, t1, t0
+```
+
+Confirmamos que este código funciona:
+
+```bash
+Z80 CamelForth v1.01  25 Jan 1995
+
+
+0x10010158  Link: 0x10010151 
+0x1001015c  Inmd: 0 
+0x1001015d  NLen: 05
+0x1001015e  Name: TEST5
+0x10010164  CFA:  0x004020ec 
+0x004020ec : 0xffc40413 
+0x004020f0 : 0x00142023 
+0x004020f4 : 0x00402337 
+0x004020f8 : 0x0001c2b7 
+0x004020fc : 0x00c2d293 
+0x00402100 : 0x005362b3 
+0x00402104 : 0x000280e7 
+-----
+ ok
+TEST5
+ -----
+ok 
+BYE
+ 
+-- program is finished running (0) --
+```
+
+Por tanto ESE ES EL CÓDIGO que hay que generar para realizar una llamada a subutina, y es por tanto el CODIGO que debe generar la rutina de compilación que añade una instrucción nueva de Forth
+
+Es verdad que SON MUCHAS instrucciones para hacer un simple call.... Se podría optimizar, pero creo que la respuesta es que sería mejor implementar un intérprete de Forth de tipo DTC (como el de camelforth) en vez de un STC... ya que en el riscv generar las instrucciones de salto a suburtina (para direcciones absolutas) no es muy eficiente
+
+Pero en cualquier caso, como lo estoy haciendo SDC, voy a seguir así aunque sea menos óptimo...
+
+Por tanto, estas son las instrucciones (y su código máquina) que hay que añadir para realizar las llamadas a palabras forth:
+
+```asm
+(1) 0x00402337 lui t1, 0x00402
+(2) 0x0001c2b7 lui t0, 0x01C
+(3) 0x00c2d293 srli t0,t0, 12
+(4) 0x005362b3 or t0,t1,t0
+(5) 0x000280e7 jalr ra,0(s0)
+```
+
+De las 5, las dos primeras (1 y 2) hay que generarlas teniendo en cuenta la dirección de la subrutina a saltar (que supondremos que está en un registro). Las tres últimas (3, 4 y 5) son FIJAS. Por lo que se pueden copiar desde otra región de memoria igual que hemos hecho con docolon y exit
+
+Por tanto, ahora el reto es generar la instrucción TEST6 automáticamente, creando el diccionario a pelo
