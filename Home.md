@@ -1944,4 +1944,4 @@ BYE
  obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-09
 $ 
 ```
-
+Ahora ya sí que sí... con esto ya pasamos a otro nivel... voy a consolidarlo!
