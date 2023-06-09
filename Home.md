@@ -1900,3 +1900,48 @@ Por tanto, estas son las instrucciones (y su código máquina) que hay que añad
 De las 5, las dos primeras (1 y 2) hay que generarlas teniendo en cuenta la dirección de la subrutina a saltar (que supondremos que está en un registro). Las tres últimas (3, 4 y 5) son FIJAS. Por lo que se pueden copiar desde otra región de memoria igual que hemos hecho con docolon y exit
 
 Por tanto, ahora el reto es generar la instrucción TEST6 automáticamente, creando el diccionario a pelo
+
+Empezamos probando en la consola. La dirección de do_line es: `0x401dec`. Lo voy a imprimir siempre al comienzo de los ejemplos por si cambiase...
+
+VAAAAMOS!!! Ya tengo el ejemplo `198-test6.s` que genera la palabra TEST6 y funciona!!!! De momento el ejemplo no está limpio, pero ha funcionado!!
+
+```bash
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-09
+$ ./run.sh 198-test6.s 
+Z80 CamelForth v1.01  25 Jan 1995
+0x0040209c 
+
+0x10010158  Link: 0x10010151 
+0x1001015c  Inmd: 0 
+0x1001015d  NLen: 05
+0x1001015e  Name: TEST5
+0x10010164  CFA:  0x0040216c 
+0x0040216c : 0xffc40413 
+0x00402170 : 0x00142023 
+0x00402174 : 0x00402337 
+0x00402178 : 0x0001c2b7 
+0x0040217c : 0x00c2d293 
+0x00402180 : 0x005362b3 
+0x00402184 : 0x000280e7 
+
+0x10010168  Link: 0x1001015d 
+0x1001016c  Inmd: 0 
+0x1001016d  NLen: 05
+0x1001016e  Name: TEST6
+0x10010174  CFA:  0x10010178 
+0x10010178 : 0xffc40413 
+0x1001017c : 0x00142023 
+0x10010180 : 0x00402337 
+0x10010184 : 0x0009c2b7 
+0x10010188 : 0x00c2d293 
+0x1001018c : 0x005362b3 
+0x10010190 : 0x000280e7 
+ ok
+TEST6
+ -----
+ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-09
+$ 
+```
+
