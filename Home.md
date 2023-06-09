@@ -1711,4 +1711,46 @@ La rutina `do_test` está en la dirección `0x00402070`. En esa dirección tenem
 
 Si generásemos la rutina TEST nosotros, no podríamos meter exactamente ese código por el `jal` es relativo (y como la rutina generada estaría en la rama no habria sufientes bits para el desplazamiento relativo). Por tanto, de momento el jal hay que hacerlo absoluto. El siguiente paso sería modificar la rutina test, ó hacer otra que sea TEST2 pero que realice el salto absoluto
 
- 
+ ok.. Ya tengo TEST2, que también he metido en el diccionario. La llamada a `do_line` se hace así:
+
+```asm
+    #-- Leer la direccion de la rutina line
+    la t0, do_line
+
+    #-- Saltar a esa rutina
+    jalr ra,t0,0
+```
+
+Es el ejemplo `194-test2.s` y funciona. Se imprime primero una linea y luego se ejecuta en modo interactivo. Funciona en ambos caso:
+
+```bash
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-09
+$ ./run.sh 194-test2.s 
+Z80 CamelForth v1.01  25 Jan 1995
+
+0x10010158  Link: 0x10010151 
+0x1001015c  Inmd: 0 
+0x1001015d  NLen: 05
+0x1001015e  Name: TEST2
+0x10010164  CFA:  0x00401e60 
+0x00401e60 : 0xffc40413 
+0x00401e64 : 0x00142023 
+0x00401e68 : 0x00000297 
+0x00401e6c : 0xf8c28293 
+0x00401e70 : 0x000280e7 
+0x00401e74 : 0x00042083 
+0x00401e78 : 0x00440413 
+-----
+ ok
+TEST2
+ -----
+ok 
+TEST2
+ -----
+ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-09
+$ 
+```
+
+
