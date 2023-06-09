@@ -1974,3 +1974,27 @@ Z80 CamelForth v1.01  25 Jan 1995
  ok
 ```
 Ahora voy a probar lo mismo pero ejecutando las instrucciones de depuración en el propio intérprete, a ver qué sale...
+
+LISTO! Ya tengo el programa NULO funcionando! Había varios problemas, principalmente fallos míos de uso, porque tdoavía no lo entiendo del todo. El caso es que con el ejemplo `200-T.s` hemos podido definir la palabra T en modo interactivo. Esta palabra No hace nada, sólo retorna. Este es el resultado:
+
+```bash
+$ ./run.sh 200-T.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+WORDS
+ TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+: T ;
+ ok 
+WORDS
+ T TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+T
+ ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-09
+$
+```
+
+El problema principal es que no tenía definida la palabra `;` como INMEDIATA (el flag estaba a 0 en vez de 1). Lo bueno es que ya he comprendido lo que significa. Cuando NO es inmediato, si estamos en modo interpretación se ejecuta, pero si estamos en modo compilación se añade un salto a esa palabra en el diccionario. Peor, cuando es inmediato se ejecuta siempre, tanto en interpretación como en compilación. Y en compilación necesitamos que se ejecute el exit para que salir el modo compilación. Antes, al no ejecutarse, se metía su llamada pero nunca se salía del modo compilación, por lo que sucesivas ejecuciones de palabras no producian ningún  efecto....
+
+Otro problema que tenía es que estaba usando el nombre de palabra A, que YA ESTABA DEFINIDO EN EL DICCIONARIO, y por eso no se asignaba el nombre...
+
