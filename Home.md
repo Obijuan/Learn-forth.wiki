@@ -1952,5 +1952,25 @@ https://github.com/cesarblum/sectorforth
 
 Ahora ya sé que la parte de las llamadas está ok... sin embargo todavía no he conseguido crear la primera palabra compilada automáticamente, desde la línea de comandos... Ni siquiera funciona la palabra nula:  : NULL ;... se queda en un estado raro...
 
-Así que toca depurar más profundamente...
+Así que toca depurar más profundamente... No tengo clara la estrategia... voy a probar primero a ver si se ejecuta correctamente el comando `:` (colon)... Primero lo depuro en compilación manual, y luego comparo con la automática...
 
+Este es el resultado cuando llamo sólo a COLON, manualmente. Se crea una palabra nula, y en el diccionario vemos la entrada creada y el código máquina de DOCOLON
+
+```
+$ ./run.sh 200-dotdot.s 
+Z80 CamelForth v1.01  25 Jan 1995
+
+0x10010168  Link: 0x1001015d 
+0x1001016c  Inmd: 0 
+0x1001016d  NLen: 80
+0x1001016e  Name: 
+0x10010170  CFA:  0x10010174 
+0x10010174 : 0xffc40413 
+0x10010178 : 0x00142023 
+0x1001017c : 0x00000000 
+0x10010180 : 0x00000000 
+0x10010184 : 0x00000000 
+0x10010188 : 0x00000000 
+ ok
+```
+Ahora voy a probar lo mismo pero ejecutando las instrucciones de depuración en el propio intérprete, a ver qué sale...
