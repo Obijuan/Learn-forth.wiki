@@ -1671,4 +1671,44 @@ BYE
 $ 
 ```
 
+Para analizarlo mejor he repetido la ejecución pero desde el propio RARS. La salida es esta:
 
+```bash
+Z80 CamelForth v1.01  25 Jan 1995
+
+
+0x10010158  Link: 0x10010151 
+0x1001015c  Inmd: 0 
+0x1001015d  NLen: 04
+0x1001015e  Name: TEST
+0x10010164  CFA:  0x00402070 
+0x00402070 : 0xffc40413 
+0x00402074 : 0x00142023 
+0x00402078 : 0xfa5ff0ef 
+0x0040207c : 0x00042083 
+0x00402080 : 0x00440413 
+0x00402084 : 0x00008067 
+0x00402088 : 0xcafebaca 
+
+ ok 
+TEST
+ -----
+ok 
+BYE
+ 
+-- program is finished running (0) --
+```
+La rutina `do_test` está en la dirección `0x00402070`. En esa dirección tenemos el siguiente código asm y máquina:
+
+```asm
+0xffc40413 addi s0,s0,-4
+0x00142023 sw ra, 0(s0)
+0xfa5ff0ef jal do_line
+0x00042083 lw ra,0(s0)
+0x00440413 addi s0,s0,4
+0x00008067 ret
+```
+
+Si generásemos la rutina TEST nosotros, no podríamos meter exactamente ese código por el `jal` es relativo (y como la rutina generada estaría en la rama no habria sufientes bits para el desplazamiento relativo). Por tanto, de momento el jal hay que hacerlo absoluto. El siguiente paso sería modificar la rutina test, ó hacer otra que sea TEST2 pero que realice el salto absoluto
+
+ 
