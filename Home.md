@@ -2026,3 +2026,18 @@ BYE
 $ 
 ```
 He definido palabras a varios niveles... unas llamando a otras... y funciona muy bien! Forth es la leche!
+
+El siguiente problema a solucionar son los literales... que en compilación no funcionan, así, en modo interpretado `1 1 + .` da como resultado 2. Sin embargo en modo compilado, basta con meter un único número para que pete:
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-09
+$ ./run.sh 200-T.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+1 1 + .
+ 2 ok 
+: T 1 ;
+ Dobijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-09
+$ 
+```
+
