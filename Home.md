@@ -1950,3 +1950,7 @@ Ahora ya sí que sí... con esto ya pasamos a otro nivel... voy a consolidarlo!
 
 https://github.com/cesarblum/sectorforth
 
+Ahora ya sé que la parte de las llamadas está ok... sin embargo todavía no he conseguido crear la primera palabra compilada automáticamente, desde la línea de comandos... Ni siquiera funciona la palabra nula:  : NULL ;... se queda en un estado raro...
+
+Así que toca depurar más profundamente...
+
