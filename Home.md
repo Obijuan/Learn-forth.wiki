@@ -2082,3 +2082,50 @@ $
 
 Bien, lo que hay que hacer es depurar el intérprete para que al detectar un número lo meta como si fuese una constante.. Pero primero voy a reproducir el ejemplo anterior creando el literal 2 desde un programa forth...
 
+Ya está solucionado en el ejemplo `202-L2.s`:
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ ./run.sh 202-L2.s 
+Z80 CamelForth v1.01  25 Jan 1995
+
+0x10010168  Link: 0x1001015d 
+0x1001016c  Inmd: 0 
+0x1001016d  NLen: 01
+0x1001016e  Name: 1
+0x10010170  CFA:  0x10010174 
+0x10010174 : 0xffc40413 
+0x10010178 : 0x00142023 
+0x1001017c : 0x004002b7 
+0x10010180 : 0x01c28293 
+0x10010184 : 0x000280e7 
+0x10010188 : 0x00000001 
+0x1001018c : 0x00000000 
+0x10010190 : 0x00000000 
+
+0x1001018c  Link: 0x1001016d 
+0x10010190  Inmd: 0 
+0x10010191  NLen: 01
+0x10010192  Name: 2
+0x10010194  CFA:  0x10010198 
+0x10010198 : 0xffc40413 
+0x1001019c : 0x00142023 
+0x100101a0 : 0x00400337 
+0x100101a4 : 0x0001c2b7 
+0x100101a8 : 0x00c2d293 
+0x100101ac : 0x005362b3 
+0x100101b0 : 0x000280e7 
+0x100101b4 : 0x00000002 
+0x100101c4  ok
+: L2 2 ;
+ ok 
+L2 .
+ 2 ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ 
+```
+
+Bien, ya está todo listo... ahora hay que depurar el intérprete para añadir la literal...
+
+
