@@ -2044,7 +2044,7 @@ $
 
 El objetivo de hoy es conseguir compilar palabras con literales. Como ejemplo, voy a trabajar en la palabra `L1` que simplemente mete el número 1 en la pila:
 
-```
+```forth
 : L1 1 ;
 ```
 
