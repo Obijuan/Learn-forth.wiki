@@ -2147,3 +2147,28 @@ $
 ```
 
 Ahora hay que hacer pruebas más exhaustivas...
+
+He encontrado un bug. En el modo compilacion no se pueden más de 1 literal. Funciona con 1, pero al meter 2 seguidas la segunda NO se inserta en la pila. En este ejemplo se puede ver el problema:
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ ./run.sh 204-Literal.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+WORDS
+ 1 TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+: T 2 3 4 ;
+ ok 
+T
+ ok 
+.S
+ 2 ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ 
+```
+
+Al ejecutar `.S` lo que debería haberse viesto es `2 3 4`, sin embargo sólo está metido el `2`... es decir, sólo se ha metido la primera literal, y luego es como si se hubiese ejecutado un exit para salir de la palabra...
+
+Tengo que depurar el código generado por la palabra T... para ello voy a meter en el diccionario .WINFO2
+
