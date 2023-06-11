@@ -2040,4 +2040,11 @@ Z80 CamelForth v1.01  25 Jan 1995
  Dobijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-09
 $ 
 ```
+## 2023-06-11
+
+El objetivo de hoy es conseguir compilar palabras con literales. Como ejemplo, voy a trabajar en la palabra `L1` que simplemente mete el número 1 en la pila:
+
+```
+: L1 1 ;
+```
 
