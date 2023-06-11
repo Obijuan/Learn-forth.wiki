@@ -2233,6 +2233,8 @@ Vamos a analizar el código máquina de P0, desensamblando instrucción a instru
 
 OK. Está formado por COLON y luego EXIT. Es decir, se mete la dirección de retorno en la pila. En exit se saca la dirección de retorno de la pila y se salta a ella
 
+### Palabra P1
+
 Vamos a por P1. Funciona todo ok
 
 ```forth
@@ -2293,4 +2295,5 @@ $
 * 0x00440413 --> addi s0, s0, 4
 * 0x00008067 --> jalr zero, ra, 0
 
+### Palabra P2
 
