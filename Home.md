@@ -2048,3 +2048,20 @@ El objetivo de hoy es conseguir compilar palabras con literales. Como ejemplo, v
 : L1 1 ;
 ```
 
+Con la versión actual ocurre esto:
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ ./run.sh 201-T.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+WORDS
+ TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+: L1 1 ;
+ Dobijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$
+```
+
+Voy a comenzar añadiendo el literal '1' directamente en el diccionario (que en realidad es como si fuese una constante). Después tengo que hacer que se añadida desde un programa compilado automáticamente, y finalmente desde un programa compilado automáticamente de forma interactiva
+
+
