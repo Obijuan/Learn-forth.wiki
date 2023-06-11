@@ -2128,4 +2128,22 @@ $
 
 Bien, ya está todo listo... ahora hay que depurar el intérprete para añadir la literal...
 
+LISTO!!!! Ya se meten las literales en modo compilación! No estaba implementada esta parte en la palabra LITERAL (estaba sólo la parte de interpretación). Ya lo he añadido... y con este ejemplo sencillo funciona!
 
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ ./run.sh 202-L3.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+WORDS
+ 1 TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+: L3 3 ;
+ ok 
+L3 .
+ 3 ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ 
+```
+
+Ahora hay que hacer pruebas más exhaustivas...
