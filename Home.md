@@ -2170,5 +2170,11 @@ $
 
 Al ejecutar `.S` lo que debería haberse viesto es `2 3 4`, sin embargo sólo está metido el `2`... es decir, sólo se ha metido la primera literal, y luego es como si se hubiese ejecutado un exit para salir de la palabra...
 
-Tengo que depurar el código generado por la palabra T... para ello voy a meter en el diccionario .WINFO2
+Tengo que depurar el código generado por la palabra T... para ello voy a meter en el diccionario .LWINFO
+
+Voy a desensamblar el código máquina generado y comprobar qué es lo que hace. Para desensamblar voy a utilizar esta herramienta web:
+
+https://luplab.gitlab.io/rvcodecjs/
+
+
 
