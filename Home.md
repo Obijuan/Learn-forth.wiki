@@ -2188,5 +2188,52 @@ Los programas que voy a estudiar son los siguientes:
 
 ### Palabra P0
 
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ ./run.sh 205-P0.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+WORDS
+ .WLINFO 1 TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+: P0 ;
+ ok 
+WORDS
+ P0 .WLINFO 1 TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+P0
+ ok 
+.WLINFO
+ 
+0x100101a0  Link: 0x10010191 
+0x100101a4  Inmd: 0 
+0x100101a5  NLen: 02
+0x100101a6  Name: P0
+0x100101a8  CFA:  0x100101ac 
+0x100101ac : 0xffc40413 
+0x100101b0 : 0x00142023 
+0x100101b4 : 0x00042083 
+0x100101b8 : 0x00440413 
+0x100101bc : 0x00008067 
+0x100101c0 : 0x4c572e07 
+0x100101c4 : 0x4f464e49 
+0x100101c8 : 0x00000020 
+ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ 
+```
+
+Vamos a analizar el código máquina de P0, desensamblando instrucción a instrucción
+
+* **P0**:
+* 0xffc40413 --> addi s0, s0, -4 (s0 = 8)  # COLON
+* 0x00142023 --> sw ra, 0(s0) (ra = x1)
+* 0x00042083 --> lw ra, 0(s0)  #--- EXIT
+* 0x00440413 --> addi s0, s0, 4
+* 0x00008067 --> jalr zero, ra, 0
+
+OK. Está formado por COLO y luego EXIT. Es decir, se mete la dirección de retorno en la pila. En exit se saca la dirección de retorno de la pila y se salta a ella
+
+* **P1**:
+
 
 
