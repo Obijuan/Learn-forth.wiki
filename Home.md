@@ -2066,7 +2066,7 @@ Voy a comenzar añadiendo el literal '1' directamente en el diccionario (que en 
 
 He metido a pelo en el diccionario la palabra `1` como una constante. En esas circunstancias sí que funciona crear la palabra `L1` a partir de la palabra `1`... sin embargo, no funcionoa con `2` porque no está definida en el diccionario:
 
-```
+```forth
 obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
 $ ./run.sh 201-T.s 
 Z80 CamelForth v1.01  25 Jan 1995
