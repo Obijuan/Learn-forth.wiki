@@ -2360,5 +2360,82 @@ P3 es más de lo mismo. El patrón queda claro... vamos ahora a ver qué pasa co
 
 ### Palabra L1
 
+```forth
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ ./run.sh 208-test-literal.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+WORDS
+ "HI .WLINFO 1 TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+: L1 2 ;
+ ok 
+L1
+ ok 
+.S
+ 2 ok 
+.WLINFO
+ 
+0x100101b0  Link: 0x100101a5 
+0x100101b4  Inmd: 0 
+0x100101b5  NLen: 02
+0x100101b6  Name: L1
+0x100101b8  CFA:  0x100101bc 
+0x100101bc : 0xffc40413 
+0x100101c0 : 0x00142023 
+0x100101c4 : 0x00400337 
+0x100101c8 : 0x0001c2b7 
+0x100101cc : 0x00c2d293 
+0x100101d0 : 0x005362b3 
+0x100101d4 : 0x000280e7 
+0x100101d8 : 0x00000002 
+0x100101dc : 0x00042083 
+0x100101e0 : 0x00440413 
+0x100101e4 : 0x00008067 
+0x100101e8 : 0x4c572e07 
+0x100101ec : 0x4f464e49 
+0x100101f0 : 0x00000020 
+0x100101f4 : 0x00000000 
+0x100101f8 : 0x00000000 
+ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ 
+```
 
+* **L1**
+* 0xffc40413 --> addi s0, s0, -4 (s0 = 8)  # COLON
+* 0x00142023 --> sw ra, 0(s0) (ra = x1)
+* 0x00402337 --> lui t1, 0x400  #-- Execucion de la literal
+* 0x0001c2b7 --> lui t0, 0x01c
+* 0x00c2d293 --> srli t0, t0, 12
+* 0x005362b3 --> or t0, t1, t0 
+* 0x000280e7 --> jalr ra, t0, 0
+* 0x100101d8 --> literal: 0x00000002 
+* 0x00042083 --> lw ra, 0(s0)    #-- EXIT
+* 0x00440413 --> addi s0, s0, 4
+* 0x00008067 --> jalr zero, ra, 0
+
+OK! Ahora ya puedo ver lo que ocurre. Se llama a docon2, pero ra se tiene que incrementar en 4 para saltar el literal. Así que he creado otra rutina: dolit que hace justo eso.... y ahora ya FUNCIONA!!!!
+
+Esta es la prueba:
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ ./run.sh 208-test-literal.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+WORDS
+ "HI .WLINFO 1 TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+: L2 2 2 ;
+ ok 
+L2
+ ok 
+.S
+ 2 2 ok 
++ .
+ 4 ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$
+```
 
