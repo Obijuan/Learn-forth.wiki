@@ -2064,4 +2064,21 @@ $
 
 Voy a comenzar añadiendo el literal '1' directamente en el diccionario (que en realidad es como si fuese una constante). Después tengo que hacer que se añadida desde un programa compilado automáticamente, y finalmente desde un programa compilado automáticamente de forma interactiva
 
+He metido a pelo en el diccionario la palabra `1` como una constante. En esas circunstancias sí que funciona crear la palabra `L1` a partir de la palabra `1`... sin embargo, no funcionoa con `2` porque no está definida en el diccionario:
+
+```
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ ./run.sh 201-T.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+: L1 1 ;
+ ok 
+L1 .
+ 1 ok 
+: L2 2 ;
+ Dobijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ 
+```
+
+Bien, lo que hay que hacer es depurar el intérprete para que al detectar un número lo meta como si fuese una constante.. Pero primero voy a reproducir el ejemplo anterior creando el literal 2 desde un programa forth...
 
