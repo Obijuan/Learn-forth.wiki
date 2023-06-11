@@ -2476,4 +2476,20 @@ BYE
  obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
 $ 
 ```
+### Palabra IF
+
+Llega el momento de implementar el `IF`. Vamos a estudiar bien su funcionamiento e implementarlo de diferentes formas. Primero creamos un ejemplo mínimo para mostrar su funcionamiento, y lo probamos en gforth. Definimos `ITRUE` como una condición IF que se cumple siempre. Imprime el mensaje "HI". Definimos `IFALSE` como una condicón IF que NUNCA se cumple. No imprime ningún mensaje
+
+```forth
+: ITRUE -1 IF "HI THEN ;  ok
+: IFALSE 0 IF "HI THEN ;  ok
+ITRUE HI 
+ ok
+IFALSE  ok
+```
+
+Primero lo vamos a implementar directamente, para ver cómo debe ser el código máquina generado en ambos casos, y tener controladas las instrucciones privimitivas necesarias para su implementación. Después hay que ver cómo se hace para modificar la dirección de salto de la nueva palabra... vamos paso a paso...
+
+
+
 
