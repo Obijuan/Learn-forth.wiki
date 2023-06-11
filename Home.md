@@ -2176,5 +2176,17 @@ Voy a desensamblar el código máquina generado y comprobar qué es lo que hace.
 
 https://luplab.gitlab.io/rvcodecjs/
 
+Los programas que voy a estudiar son los siguientes:
+
+* `: P0 ;`: Es el programa NULO
+* `: P1 HI ;`: Imprime un mensaje
+* `: P2 HI HI ;`: Imprime dos mensajes iguales
+* `: P3 HI HI HI ;`: Imprime tres mensajes iguales
+* `: L1 2 ;`: Mete una literal en la pila
+* `: L2 2 2 ;`: Mete dos literales en la pila
+* `: L3 2 2 2 ;`: Mete tres literales en la pila
+
+### Palabra P0
+
 
 
