@@ -2524,5 +2524,13 @@ HI!
 obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
 $
 ```
+El ensamblador de programa compilado a mano sería este:
 
+```asm
+jal do_lit
+lui zero,%valor
+
+jal do_qbranch
+j %label
+``` 
 
