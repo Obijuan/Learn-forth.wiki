@@ -2356,5 +2356,9 @@ $
 * 0x00440413 --> addi s0, s0, 4
 * 0x00008067 --> jalr zero, ra, 0
 
+P3 es más de lo mismo. El patrón queda claro... vamos ahora a ver qué pasa con los literales...
+
+### Palabra L1
+
 
 
