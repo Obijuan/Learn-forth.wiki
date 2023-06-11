@@ -2490,6 +2490,39 @@ IFALSE  ok
 
 Primero lo vamos a implementar directamente, para ver cómo debe ser el código máquina generado en ambos casos, y tener controladas las instrucciones privimitivas necesarias para su implementación. Después hay que ver cómo se hace para modificar la dirección de salto de la nueva palabra... vamos paso a paso...
 
+El código para ejecutar IFALSE es el siguiente (compilado a mano):
 
+```asm
+    LIT(-1)
+
+    #-- Si es falso no ejecutar (saltar)
+    QBRANCH
+    ADDR(end)
+
+    QUOTEHI
+
+end:
+```
+
+En el ejemplo completo se muestra la dirección donde comienza el programa main, y se hace un volcado del código máquina
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ ./run.sh 210-itrue.s 
+Z80 CamelForth v1.01  25 Jan 1995
+0x004000c8 
+HI!
+0x004000c8 : 0x4e8000ef 
+0x004000cc : 0xfffff037 
+0x004000d0 : 0x638000ef 
+0x004000d4 : 0x0080006f 
+0x004000d8 : 0x16c020ef 
+0x004000dc : 0x4d4000ef 
+0x004000e0 : 0x00008037 
+0x004000e4 : 0x7c1010ef 
+ ok
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$
+```
 
 
