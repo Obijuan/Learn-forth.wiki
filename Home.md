@@ -2439,3 +2439,41 @@ BYE
 $
 ```
 
+Aquí tengo una prueba más larga... joder... esto va tomando forma!!!!
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ ./run.sh 209-test.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+WORDS
+ "HI .WLINFO ONE TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+: +1 1 + ;
+ ok 
+WORDS
+ +1 "HI .WLINFO ONE TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+1 +1 .
+ 2 ok 
+1 2 3 4 5 6 7 8
+ ok 
+.S
+ 1 2 3 4 5 6 7 8 ok 
++ .S
+ 1 2 3 4 5 6 15 ok 
++ .S
+ 1 2 3 4 5 21 ok 
++1
+ ok 
+.S
+ 1 2 3 4 5 22 ok 
++ + + + .S
+ 1 36 ok 
++ .
+ 37 ok 
+.S
+ ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ 
+```
+
