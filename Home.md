@@ -2533,4 +2533,66 @@ lui zero,%valor
 jal do_qbranch
 j %label
 ``` 
+He hecho un ejemplo que crea el if a mano, y en el campo de salto se llama a do_hi (al final el IF no es más que un qbranch...). Sin embargo hay algún problema, porque peta. Esta es la salida:
+
+```forth
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ ./run.sh 211-if.s 
+Z80 CamelForth v1.01  25 Jan 1995
+0x00400760 
+0x0040229c 
+0x100101e0 
+
+0x100101b4  Link: 0x100101a9 
+0x100101b8  Inmd: 0 
+0x100101b9  NLen: 05
+0x100101ba  Name: ITRUE
+0x100101c0  CFA:  0x100101c4 
+0x100101c4 : 0xffc40413 
+0x100101c8 : 0x00142023 
+0x100101cc : 0x00400337 
+0x100101d0 : 0x007602b7 
+0x100101d4 : 0x00c2d293 
+0x100101d8 : 0x005362b3 
+0x100101dc : 0x000280e7 
+0x100101e0 : 0x0040229c 
+0x100101e4 : 0x00042083 
+0x100101e8 : 0x00440413 
+0x100101ec : 0x00008067 
+0x100101f0 : 0x00000000 
+0x100101f4 : 0x00000000 
+0x100101f8 : 0x00000000 
+0x100101fc : 0x00000000 
+0x10010200 : 0x00000000 
+ ok
+WORDS
+ ITRUE "HI .WLINFO ONE TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+0
+ ok 
+.S
+ 268501472 0 ok 
+ITRUE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-11
+$ 
+```
+
+El resultado esperado es que llamase a do_quotehi y que apareciese un "HI!" en la pantalla.... sin embargo peta... vamos a ver qué está pasando. Las dos primeras direcciones que aparecen son las siguientes:
+* do_qbranch: 0x00400760
+* do_quotehi: 0x0040229c
+
+Vamos a desensamblar la palabra creada para saber lo que ocurre...
+
+* **IF**
+* 0xffc40413 --> addi s0, s0, -4 (s0 = 8)  # COLON
+* 0x00142023 --> sw ra, 0(s0) (ra = x1)
+* 0x00400337 --> lui t1, 0x400  #-- Execucion de la literal
+* 0x007602b7 --> lui t0, 0x760
+* 0x00c2d293 --> srli t0, t0, 12
+* 0x005362b3 --> or t0, t1, t0 
+* 0x000280e7 --> jalr ra, t0, 0
+* 0x0040229c --> literal: 0x0040229c 
+* 0x00042083 --> lw ra, 0(s0)    #-- EXIT
+* 0x00440413 --> addi s0, s0, 4
+* 0x00008067 --> jalr zero, ra, 0
+
 
