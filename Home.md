@@ -2841,6 +2841,26 @@ $
 
 ### DO...LOOP
 
-Llega el momento de implementar el DO-LOOP...
+Llega el momento de implementar el DO-LOOP... La prueba la vamos a hacer con la palabra `--` que dibuja una linea de 10 caracteres. Primero lo probamos con el gforth:
+
+```forth
+obijuan@Hoth:~
+$ gforth
+Gforth 0.7.3, Copyright (C) 1995-2008 Free Software Foundation, Inc.
+Gforth comes with ABSOLUTELY NO WARRANTY; for details type `license'
+Type `bye' to exit
+: -- CR 10 0 DO 45 EMIT LOOP ;  ok
+-- 
+---------- ok
+-- -- -- 
+----------
+----------
+---------- ok
+bye 
+obijuan@Hoth:~
+$ 
+```
+
+Y ahora seguimos el mismo proceso de siempre: Primero compilación manual. Luego al diccionario y por último compilación automática
 
 
