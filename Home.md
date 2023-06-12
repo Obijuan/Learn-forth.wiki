@@ -2838,3 +2838,9 @@ BYE
  obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-12
 $ 
 ```
+
+### DO...LOOP
+
+Llega el momento de implementar el DO-LOOP...
+
+
