@@ -2644,3 +2644,11 @@ HI!
 HI!
 ...
 ```
+
+## 2023-06-12
+
+### IF
+
+Seguimos depurando el IF... En realidad la cosa es un poco más complicada... para que funcione correctamente hay que integrar también el THEN, ya que, al fin y al cabo, el salto es a Then... PERO es un salto directo, es decir, que nunca retornará al IF inicial... Posiblemente haya que modificar la dirección de retorno de la pila para que vuelva NO al IF, sino al término del Then...
+
+
