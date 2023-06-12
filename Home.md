@@ -2703,4 +2703,27 @@ Ahora tengo que hacer que funcione pero llamando a las palabras independientemen
 
 ok, ya he refactorizado el código y tengo las subrutinas de IF y THEN por separado... Ahora es la prueba definitiva.... Qué pasa si lo hago en la línea de comandos? Vamos a probarlo... Primero hay que añadir IF y THEN en el diccionario (como inmediatos...)
 
+FUNCIONA!!! VAAAAMOS!!!!! Ya puedo construir palabras con IF-THEN!!!!
 
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-12
+$ ./run.sh 215-if-then.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+WORDS
+ THEN IF "HI .WLINFO ONE TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+: ?HI IF "HI THEN ;
+ ok 
+WORDS
+ ?HI THEN IF "HI .WLINFO ONE TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+0 ?HI
+ ok 
+1 ?HI
+ HI!
+ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-12
+$ 
+```
+
+Increible...
