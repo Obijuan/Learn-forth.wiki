@@ -2809,4 +2809,32 @@ $
 
 Ahora hay que meterlo en el diccionario y probarlo en el modo interactivo
 
+LISTO!!! Ya lo tenemos!!!! FUNCIONA!!!!
 
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-12
+$ ./run.sh 217-qbool.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+WORDS
+ SPACE EMIT ELSE THEN IF "HI .WLINFO ONE TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+SPACE
+  ok 
+: T 84 EMIT SPACE ;
+ ok 
+T
+ T ok 
+: F 70 EMIT SPACE ;
+ ok 
+F
+ F ok 
+: ?BOOL IF T ELSE F THEN ;
+ ok 
+0 ?BOOL
+ F ok 
+1 ?BOOL
+ T ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-12
+$ 
+```
