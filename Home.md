@@ -2701,4 +2701,6 @@ $
 
 Ahora tengo que hacer que funcione pero llamando a las palabras independientemente (porque ahora está todo en un único programa...)
 
+ok, ya he refactorizado el código y tengo las subrutinas de IF y THEN por separado... Ahora es la prueba definitiva.... Qué pasa si lo hago en la línea de comandos? Vamos a probarlo... Primero hay que añadir IF y THEN en el diccionario (como inmediatos...)
+
 
