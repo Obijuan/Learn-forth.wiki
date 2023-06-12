@@ -2727,3 +2727,32 @@ $
 ```
 
 Increible...
+
+### ELSE
+
+Para probar el else voy a definir las palabras T (que imprime 'T') y F (que imprime 'F'), y ?BOOL que imprime T ó F en función del estado de la pila
+
+```forth
+obijuan@Hoth:~
+$ gforth
+Gforth 0.7.3, Copyright (C) 1995-2008 Free Software Foundation, Inc.
+Gforth comes with ABSOLUTELY NO WARRANTY; for details type `license'
+Type `bye' to exit
+  ok
+: T 84 emit ;  ok
+  ok
+T T ok
+: F 70 emit ;  ok
+  ok
+F F ok
+  ok
+: ?BOOL IF T ELSE F THEN ;  ok
+  ok
+0 ?BOOL F ok
+1 ?BOOL T ok
+BYE 
+obijuan@Hoth:~
+$ 
+
+```
+
