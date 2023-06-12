@@ -2755,4 +2755,58 @@ obijuan@Hoth:~
 $ 
 
 ```
+LISTO!!!! ya lo tengo implementado!! Vaaamos!!!
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-12
+$ ./run.sh 216-else.s 
+Z80 CamelForth v1.01  25 Jan 1995
+
+0x100101d0  Link: 0x100101c5 
+0x100101d4  Inmd: 0 
+0x100101d5  NLen: 05
+0x100101d6  Name: ?BOOL
+0x100101dc  CFA:  0x100101e0 
+0x100101e0 : 0xffc40413 
+0x100101e4 : 0x00142023 
+0x100101e8 : 0x00400337 
+0x100101ec : 0x000482b7 
+0x100101f0 : 0x00c2d293 
+0x100101f4 : 0x005362b3 
+0x100101f8 : 0x000280e7 
+0x100101fc : 0x1001022c 
+0x10010200 : 0x00402337 
+0x10010204 : 0x003582b7 
+0x10010208 : 0x00c2d293 
+0x1001020c : 0x005362b3 
+0x10010210 : 0x000280e7 
+0x10010214 : 0x00400337 
+0x10010218 : 0x000642b7 
+0x1001021c : 0x00c2d293 
+0x10010220 : 0x005362b3 
+0x10010224 : 0x000280e7 
+0x10010228 : 0x10010240 
+0x1001022c : 0x00402337 
+0x10010230 : 0x0037c2b7 
+0x10010234 : 0x00c2d293 
+0x10010238 : 0x005362b3 
+0x1001023c : 0x000280e7 
+0x10010240 : 0x00042083 
+0x10010244 : 0x00440413 
+0x10010248 : 0x00008067 
+0x1001024c : 0x00000000 
+ ok
+WORDS
+ ?BOOL THEN IF "HI .WLINFO ONE TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+0 ?BOOL
+ F ok 
+1 ?BOOL
+ T ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-12
+$ 
+``` 
+
+Ahora hay que meterlo en el diccionario y probarlo en el modo interactivo
+
 
