@@ -2651,4 +2651,54 @@ HI!
 
 Seguimos depurando el IF... En realidad la cosa es un poco más complicada... para que funcione correctamente hay que integrar también el THEN, ya que, al fin y al cabo, el salto es a Then... PERO es un salto directo, es decir, que nunca retornará al IF inicial... Posiblemente haya que modificar la dirección de retorno de la pila para que vuelva NO al IF, sino al término del Then...
 
+Ya funciona!  Lo he probado con esta palabra FORTH compilada a mano:
+
+```fort
+: ITRUE IF "HI THEN ;
+```
+
+Es un poco diferente a la indicadas ayer. Esta cubre los dos casos. Según lo que haya en la pila, bien no imprime nada o bien imprime "HI!"
+
+Este es el resultado al probarla en el ejemplo `212-itrue.s`:
+
+```forth
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-12
+$ ./run.sh 212-itrue.s 
+Z80 CamelForth v1.01  25 Jan 1995
+
+0x100101b4  Link: 0x100101a9 
+0x100101b8  Inmd: 0 
+0x100101b9  NLen: 05
+0x100101ba  Name: ITRUE
+0x100101c0  CFA:  0x100101c4 
+0x100101c4 : 0xffc40413 
+0x100101c8 : 0x00142023 
+0x100101cc : 0x00400337 
+0x100101d0 : 0x000482b7 
+0x100101d4 : 0x00c2d293 
+0x100101d8 : 0x005362b3 
+0x100101dc : 0x000280e7 
+0x100101e0 : 0x100101f8 
+0x100101e4 : 0x00402337 
+0x100101e8 : 0x002902b7 
+0x100101ec : 0x00c2d293 
+0x100101f0 : 0x005362b3 
+0x100101f4 : 0x000280e7 
+0x100101f8 : 0x00042083 
+0x100101fc : 0x00440413 
+0x10010200 : 0x00008067 
+0x10010204 : 0x00000000 
+ ok
+0 ITRUE
+ ok 
+-1 ITRUE
+ HI!
+ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-12
+$ 
+```
+
+Ahora tengo que hacer que funcione pero llamando a las palabras independientemente (porque ahora está todo en un único programa...)
+
 
