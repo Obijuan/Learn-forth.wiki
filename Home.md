@@ -3060,4 +3060,22 @@ Se define la palabra de prueba `T` que no es más que una cadena de texto: "12".
 
 Ahora ya podemos crear `."`. Como siempre. Primero compilado a mano, luego en el diccionario y finalmente en modo interactivo
 
+LISTO! Ya está la palabra completa. OJO! Esta palabra, tal cual está definida en el CamelForth, NO ES INTERACTIVA. Es verdad que no tiene mucho sentido usarla en modo interactivo. Está pensada para usarse dentro de otras palabras. 
+
+En este ejemplo Definimos esta palabra de prueba T: `: T ." HOLI!" ;`
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-13
+$ ./run.sh 225-dotquote.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+WORDS
+ ." S" TYPE CR LOOP DO SPACE EMIT ELSE THEN IF "HI .WLINFO ONE TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+: T ." HOLI!" ;
+ ok 
+T
+ HOLI!ok 
+BYE
+```
+
 
