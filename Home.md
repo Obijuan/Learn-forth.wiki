@@ -2951,4 +2951,31 @@ BYE
  obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-12
 $ 
 ```
+## 2023-06-13
+
+### DO...LOOP
+
+Ya tengo factorizado el ejemplo 220-do-loop.s. Ya están implementadas las palabras DO y LOOP... Ahora toca el segundo paso: añadirlas al diccionario
+
+Listo!
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-13
+$ ./run.sh 221-do-loop.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+WORDS
+ CR LOOP DO SPACE EMIT ELSE THEN IF "HI .WLINFO ONE TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+: -- CR 10 0 DO 45 EMIT LOOP ;
+ ok 
+-- -- CR
+ 
+----------
+----------
+ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-13
+$ 
+```
+
 
