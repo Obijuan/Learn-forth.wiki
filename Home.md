@@ -3031,3 +3031,33 @@ $
 En este ejemplo se compila la palabra S" (se le da el valor 12 desde el código). Vemos que en la pila no hay nada. Ahora ejecutamos `S"`. En la pila se deposita la dirección de la cadena, y su longitud. Al ejecutar el comando `TYPE` (que está metido en el diccionario) se imprime la cadena "12"....
 
 ¡FUNCIONA!!!!!!
+
+El siguiente paso es meterlo en el diccionario y usarlo en la construcción de otra palabra. Esto es lo que hacemos en este ejemplo:
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-13
+$ ./run.sh 224-squote.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+WORDS
+ S" TYPE CR LOOP DO SPACE EMIT ELSE THEN IF "HI .WLINFO ONE TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT ok 
+.S
+ ok 
+: T S" 12" ;
+ ok 
+.S
+ ok 
+T
+ ok 
+.S
+ 268501613 2 ok 
+TYPE
+ 12ok 
+BYE
+```
+
+Se define la palabra de prueba `T` que no es más que una cadena de texto: "12". Al llamar a T se mete en la pila la dirección la cadena y su longitud. Si a continuación llamamos a TYPE entonces imprimimos la cadena...
+
+Ahora ya podemos crear `."`. Como siempre. Primero compilado a mano, luego en el diccionario y finalmente en modo interactivo
+
+
