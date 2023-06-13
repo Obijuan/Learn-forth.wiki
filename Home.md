@@ -2986,5 +2986,48 @@ Antes de implementar `."` hay que implementar el operador estándar `S"`: https:
 
 Su misión es Añadir la cadena de caracteres al diccionario. En nuestro caso lo que se almacena es una llamada a XSQuote y a continuación los bytes de la cadena. Se trata de una cadena contadora.  En tiempo de ejecución, XSQuote devuelve la dirección del primer carácter y el número total de caracteres de la cadena. Los pone en la pila
 
+El S" ya lo tengo listo....
 
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-13
+$ ./run.sh 222-squote.s 
+Z80 CamelForth v1.01  25 Jan 1995
+0x10010263 
 
+0x10010238  Link: 0x1001022d 
+0x1001023c  Inmd: 0 
+0x1001023d  NLen: 02
+0x1001023e  Name: S"
+0x10010240  CFA:  0x10010244 
+0x10010244 : 0xffc40413 
+0x10010248 : 0x00142023 
+0x1001024c : 0x00400337 
+0x10010250 : 0x000a02b7 
+0x10010254 : 0x00c2d293 
+0x10010258 : 0x005362b3 
+0x1001025c : 0x000280e7 
+0x10010260 : 0x20323102 
+0x10010264 : 0x00042083 
+0x10010268 : 0x00440413 
+0x1001026c : 0x00008067 
+0x10010270 : 0x00000000 
+0x10010274 : 0x00000000 
+0x10010278 : 0x00000000 
+0x1001027c : 0x00000000 
+0x10010280 : 0x00000000 
+ ok
+.S
+ ok 
+S"
+ ok 
+.S
+ 268501601 2 ok 
+TYPE
+ 12ok 
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-13
+$ 
+```
+En este ejemplo se compila la palabra S" (se le da el valor 12 desde el código). Vemos que en la pila no hay nada. Ahora ejecutamos `S"`. En la pila se deposita la dirección de la cadena, y su longitud. Al ejecutar el comando `TYPE` (que está metido en el diccionario) se imprime la cadena "12"....
+
+¡FUNCIONA!!!!!!
