@@ -3145,4 +3145,27 @@ $
 
 Para empezar a tener programas guardados en ficheros de texto y hacer "copy & paste" al intérprete, necesito primero implementar los comentarios
 
+¡¡Ya tengo comentarios!!!!!!!  Funcionan tanto en la compilacion como en el modo interpretado...
 
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-13
+$ ./run.sh 227-paren.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+( Esto son comentarios )
+  ok
+( no hace falta poner espacio antes del ultimo)
+  ok
+: T ( palabra de prueba: -- ) ." TEST!" ;
+  ok
+T
+ TEST! ok
+T T
+ TEST!TEST! ok
+( vaaaaaamos!!!!)
+  ok
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-13
+$ 
+
+```
