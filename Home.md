@@ -3106,3 +3106,43 @@ Pero antes voy a aprovechar para hacerme algunos programas mios de pruebas, usan
 
 Las puedo practicas primero con gforth, y luego las pruebo en el rv-forth
 
+Me metido las siguientes palabras: `EESC` (Emit ESC), `HOME` y `CLS`
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-13
+$ ./run.sh 226-esc.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+WORDS
+ HOME CLS EESC ." S" TYPE CR LOOP DO SPACE EMIT ELSE THEN IF "HI .WLINFO ONE TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT  ok
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-13
+$
+```
+
+Si queremos definir el color verde, una forma sería así:
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-13
+$ ./run.sh 226-esc.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+: GREEN EESC ." [32m" ;
+  ok
+GREEN
+  ok
+Esto sale en verde
+ Esto?
+sale?
+en?
+verde?
+ ok
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-13
+$
+```
+### COMENTARIOS
+
+Para empezar a tener programas guardados en ficheros de texto y hacer "copy & paste" al intérprete, necesito primero implementar los comentarios
+
+
