@@ -2982,5 +2982,9 @@ $
 
 El siguiente operando importante es ." para imprimir cadenas de caracteres en la consola... vamos a ver cómo lo implementamos...
 
+Antes de implementar `."` hay que implementar el operador estándar `S"`: https://forth-standard.org/standard/core/Sq
+
+Su misión es Añadir la cadena de caracteres al diccionario. En nuestro caso lo que se almacena es una llamada a XSQuote y a continuación los bytes de la cadena. Se trata de una cadena contadora.  En tiempo de ejecución, XSQuote devuelve la dirección del primer carácter y el número total de caracteres de la cadena. Los pone en la pila
+
 
 
