@@ -3077,5 +3077,25 @@ T
  HOLI!ok 
 BYE
 ```
+Aquí definimos otra palabra T, que indica si el valor de la pila es VERDADERO o FALSE:
 
+```forth
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-13
+$ ./run.sh 225-dotquote.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+1 1 + .
+ 2  ok
+: T IF ." TRUE" ELSE ." FALSE" THEN CR ;
+  ok
+0 T
+ FALSE
+ ok
+1 T
+ TRUE
+ ok
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-13
+$ 
+```
 
