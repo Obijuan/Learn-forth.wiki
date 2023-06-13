@@ -3098,4 +3098,11 @@ BYE
  obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-13
 $ 
 ```
+### ANSI
+
+Lo que queda ahora es ir sistemáticamente implementando TODAS las palabras que quedan... junto con sus programas de prueba...
+
+Pero antes voy a aprovechar para hacerme algunos programas mios de pruebas, usando secuencias ANSI...
+
+Las puedo practicas primero con gforth, y luego las pruebo en el rv-forth
 
