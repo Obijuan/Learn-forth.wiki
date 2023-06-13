@@ -2978,4 +2978,9 @@ BYE
 $ 
 ```
 
+### ."
+
+El siguiente operando importante es ." para imprimir cadenas de caracteres en la consola... vamos a ver cómo lo implementamos...
+
+
 
