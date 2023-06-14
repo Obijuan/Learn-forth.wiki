@@ -3266,7 +3266,11 @@ Este comando no lo llego a entender bien... me falta práctica... así que de mo
 
 ### BEGIN
 
+Empezamos por el Begin ... UNTIL... que es un bucle que se repite hasta que se cumpla una condición de terminación. En este ejemplo se tiene un contador que empieza en 5, y se va decrementando hasta llegar a 0, en ese momento se sale del bucle
+
 ```forth
-: T BEGIN DUP . 1- DUP 0 = UNTIL ; redefined T   ok
+: T BEGIN DUP . 1- DUP 0 = UNTIL ; 
 5 T 5 4 3 2 1  ok
 ```
+
+
