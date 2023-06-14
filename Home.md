@@ -3652,3 +3652,6 @@ BYE
  obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-14
 $ 
 ```
+### Diccionario
+
+Ahora hay que meter todas las palabras en el diccionario... sin embargo lo voy a ir haciendo a la vez que aprendo más forth... voy a re-leer el libro de forth haciendo los ejemplos en el rv-forth...
