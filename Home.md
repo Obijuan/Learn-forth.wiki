@@ -3578,3 +3578,7 @@ BYE
  obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-14
 $ 
 ```
+### +LOOP
+
+Esta es la última instrucción!! (bueno, me queda POSTPONE, pero de momento lo dejo....)
+
