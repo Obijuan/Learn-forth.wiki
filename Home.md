@@ -3336,4 +3336,12 @@ $
 ```
 Podemos ver cómo por haber hecho una implementación STC, el codigo es largo... la próxima implementación será DTC... el código máquina del forth será mucho más corto...
 
+### BEGIN...AGAIN
+
+Esta es la estructura para hacer bucles infinitos. Est es un ejemplo de uno que imprime constantemente la letra 'A':
+
+```forth
+: INF BEGIN 65 EMIT AGAIN ;
+```
+
 
