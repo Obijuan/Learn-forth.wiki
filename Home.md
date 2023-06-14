@@ -3173,3 +3173,26 @@ $
 ## 2023-06-14
 
 Ya sólo me quedan 19 palabras para completar el Camelforth! Esto ya empieza a tomar forma!!
+
+### RECURSE
+
+La palabra `RECURSE` se utiliza para hacer recursividad en Forth. Lo que hace es añadir una llamada a la propia funcion que se está definiendo. Así por ejemplo si estamos definiendo la palabra T de esta forma: `: T RECURSE ;`, traducido a ensamblador lo que se genera es:
+
+```asm
+T: jal T
+```
+
+Es decir, una llamada a la propia función...
+
+Este programa mete en la pila una cuenta recursiva 5 4 3 2 1 0...
+
+```forth
+: T DUP 0 > IF DUP 1- RECURSE THEN ;
+5 T .S
+```
+El resultado devuelto es: `<6> 5 4 3 2 1 0  ok`
+
+Este será el programa de pruebas para comprobar que RECURSE funciona
+
+
+```
