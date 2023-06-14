@@ -3194,5 +3194,70 @@ El resultado devuelto es: `<6> 5 4 3 2 1 0  ok`
 
 Este será el programa de pruebas para comprobar que RECURSE funciona
 
+Primero comprobamos que recurse añadie la llamada a la propia función:
+
+```bash
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-14
+$ ./run.sh 255-recurse.s 
+Z80 CamelForth v1.01  25 Jan 1995
+
+0x1001028c  Link: 0x10010285 
+0x10010290  Inmd: 0 
+0x10010291  NLen: 01
+0x10010292  Name: T
+0x10010294  CFA:  0x10010298 
+0x10010298 : 0xffc40413 
+0x1001029c : 0x00142023 
+0x100102a0 : 0x10010337 
+0x100102a4 : 0x002982b7 
+0x100102a8 : 0x00c2d293 
+0x100102ac : 0x005362b3 
+0x100102b0 : 0x000280e7 
+0x100102b4 : 0x00042083 
+0x100102b8 : 0x00440413 
+0x100102bc : 0x00008067 
+0x100102c0 : 0x00000000 
+ ok
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-14
+$
+```
+
+Ahora implementamos el programa de prueba, compilado a mano...
+
+Listo.. con compilación manual ya está. Este es el resultado:
 
 ```
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-14
+$ ./run.sh 256-recurse.s 
+Z80 CamelForth v1.01  25 Jan 1995
+4 3 2 1 0 
+ ok
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-14
+$
+```
+
+Ahora lo metemos en el diccionario y lo probamos en el modo interpretado
+
+```forth
+obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-14
+$ ./run.sh 257-recurse.s 
+Z80 CamelForth v1.01  25 Jan 1995
+ ok
+WORDS 
+ RECURSE 1- > DUP ( HOME CLS EESC ." S" TYPE CR LOOP DO SPACE EMIT ELSE THEN IF "HI .WLINFO ONE TEST5 ; : ESC A WORDS NOP .S . + BYE lit EXIT  ok
+
+  ok
+: T DUP 0 > IF DUP 1- RECURSE THEN ;
+  ok
+5 T
+  ok
+.S
+ 5 4 3 2 1 0  ok
+BYE
+ obijuan@Hoth:~/Develop/Learn-forth/Log/2023-06-14
+$ 
+```
+
+VAAAAAAAAMOS!!! FUNCIONA!!!!! UUUEEEEEEEEEE
+
+
