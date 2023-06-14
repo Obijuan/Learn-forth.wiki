@@ -3169,3 +3169,7 @@ BYE
 $ 
 
 ```
+
+## 2023-06-14
+
+Ya sólo me quedan 19 palabras para completar el Camelforth! Esto ya empieza a tomar forma!!
