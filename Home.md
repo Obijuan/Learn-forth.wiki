@@ -3264,4 +3264,9 @@ VAAAAAAAAMOS!!! FUNCIONA!!!!! UUUEEEEEEEEEE
 
 Este comando no lo llego a entender bien... me falta práctica... así que de momento lo dejo, será de los pocos que no implemente...
 
+### BEGIN
 
+```forth
+: T BEGIN DUP . 1- DUP 0 = UNTIL ; redefined T   ok
+5 T 5 4 3 2 1  ok
+```
