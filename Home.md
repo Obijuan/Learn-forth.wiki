@@ -3260,4 +3260,8 @@ $
 
 VAAAAAAAAMOS!!! FUNCIONA!!!!! UUUEEEEEEEEEE
 
+### POSTPONE
+
+Este comando no lo llego a entender bien... me falta práctica... así que de momento lo dejo, será de los pocos que no implemente...
+
 
