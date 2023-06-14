@@ -3480,7 +3480,7 @@ T
 
 Este es el ejemplo para LEAVE. Es un bucle que se tiene que repetir 100 veces (imprimir 100 As), pero cuando la variable llega a 5, se llama a LEAVE para salir... por lo que sólo se imprimen las primeras As (y no las 100)
 
-```
+```forth
 : T 100 0 DO 65 EMIT I 5 = IF LEAVE THEN LOOP ; redefined T   ok
   ok
 T AAAAAA ok
