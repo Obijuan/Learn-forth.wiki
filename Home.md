@@ -3582,3 +3582,9 @@ $
 
 Esta es la última instrucción!! (bueno, me queda POSTPONE, pero de momento lo dejo....)
 
+```forth
+: T 10 0 DO I . 2 +LOOP ;  ok
+  ok
+T 0 2 4 6 8  ok
+```
+
