@@ -3663,3 +3663,34 @@ https://www.forth.com/starting-forth/
 Es el momento de llevar lo que tengo hasta ahora a un repositorio nuevo, y empezar a organizarlo. El proyecto lo voy a llamar RiscvForth (RvForth para abreviar). Lo voy a separar en dos ficheros: primitivas y secundarios. El diccionario está en otro fichero separado. También necesito uno de inicialización (init?) que contenga la estructura inicial de todo en memoria
 
 Esta primera versión es para el RARS-1.6, y es de tipo STC (Subrutine Threaded code)
+
+### Impresión de caracteres unicode
+
+Para imprimir caracteres unicode desde forth. Primero nos vamos a la tabla de caracteres unicode. Hay muchas:
+
+* Tabla en wikipedia: https://en.wikipedia.org/wiki/List_of_Unicode_characters
+* Otra tabla: https://www.tamasoft.co.jp/en/general-info/unicode.html
+* Este buscador está muy bien: https://symbl.cc/en/
+
+Vamos a fijarnos por ejemplo en la letra ñ. Su código unicode es U+00F1. Para decodificarlo podemos usar este programa en python:
+
+```python
+"ñ".encode()
+```
+
+Que nos devuelve la cadena en bytes: `b'\xc3\xb1'`. Por tanto, la ñ se codifica como `0xC3B1`
+
+Ahora imprimimos esos dos caracteres en forth:
+
+```forth
+$ gforth
+Gforth 0.7.3, Copyright (C) 1995-2008 Free Software Foundation, Inc.
+Gforth comes with ABSOLUTELY NO WARRANTY; for details type `license'
+Type `bye' to exit
+hex  ok
+c3 emit b1 emit ñ ok
+bye
+```
+
+y tachan!!! Sale la ñ
+
