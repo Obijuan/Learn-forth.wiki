@@ -3658,3 +3658,8 @@ Ahora hay que meter todas las palabras en el diccionario... sin embargo lo voy a
 
 https://www.forth.com/starting-forth/
 
+## 2023-06-15
+
+Es el momento de llevar lo que tengo hasta ahora a un repositorio nuevo, y empezar a organizarlo. El proyecto lo voy a llamar RiscvForth (RvForth para abreviar). Lo voy a separar en dos ficheros: primitivas y secundarios. El diccionario está en otro fichero separado. También necesito uno de inicialización (init?) que contenga la estructura inicial de todo en memoria
+
+Esta primera versión es para el RARS-1.6, y es de tipo STC (Subrutine Threaded code)
