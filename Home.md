@@ -3694,3 +3694,9 @@ bye
 
 y tachan!!! Sale la ñ
 
+Definimos la palabra `UHLINE`. Es el caracter unicode `─`: 
+
+```forth
+: UHLINE 226 emit 148 emit 128 emit ;
+```
+
