@@ -3963,7 +3963,7 @@ $
 ```
 
 Definimos la palabra `HEADER`:
-```
+```forth
 : UHLINE 226 EMIT 148 EMIT 128 EMIT 0 EMIT ;
 : HLINE ( x -- ) 0 DO UHLINE LOOP ;
 : HEADER ( addr u len -- ) CR DUP HLINE CR ROT ROT TYPE CR  HLINE CR ;
