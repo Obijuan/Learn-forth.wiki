@@ -3962,7 +3962,17 @@ BYE
 $ 
 ```
 
+Definimos la palabra `HEADER`:
+```
+: UHLINE 226 EMIT 148 EMIT 128 EMIT 0 EMIT ;
+: HLINE ( x -- ) 0 DO UHLINE LOOP ;
+: HEADER ( addr u len -- ) CR DUP HLINE CR ROT ROT TYPE CR  HLINE CR ;
+S"   HOLI-1" 30 HEADER CR
+──────────────────────────────
+  HOLI-1
+──────────────────────────────
 
-
+ ok
+```
 
 
