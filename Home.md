@@ -3809,5 +3809,38 @@ Sin embargo, como con el RARs tengo el problema de no poder meter números junto
 
 ¡Vamos a implementarlo!
 
+¡Listo!
 
+```
+obijuan@Hoth:~/Develop/RiscvForth
+$ ./run.sh prueba.s 
+RiscvForth v0.1  15 Jun 2023
+ñ─
+ ok
+obijuan@Hoth:~/Develop/RiscvForth
+$ 
+```
 
+Esta es la nueva palabra `UHLINE` que imprime el caracter de línea horizontal:
+
+```forth
+: UHLINE 0 128 148 226 XEMIT ;
+```
+
+Lo probamos:
+
+```forth
+obijuan@Hoth:~/Develop/RiscvForth
+$ ./riscvforth.sh 
+RiscvForth v0.1  15 Jun 2023
+ ok
+: UHLINE 0 128 148 226 XEMIT ;
+  ok
+UHLINE
+ ─ ok
+BYE
+ obijuan@Hoth:~/Develop/RiscvForth
+$ 
+```
+
+¡FUNCIONA!  uueeeeeeeee
