@@ -3945,6 +3945,23 @@ obijuan@Hoth:~
 $
 ```
 
+```
+obijuan@Hoth:~/Develop/RiscvForth
+$ ./riscvforth.sh 
+RiscvForth v0.1  15 Jun 2023
+ ok
+: UHLINE 226 EMIT 148 EMIT 128 EMIT 0 EMIT ;
+  ok
+: HLINE ( x -- ) 0 DO UHLINE LOOP ;
+  ok
+10 HLINE
+ ────────── ok
+BYE
+ obijuan@Hoth:~/Develop/RiscvForth
+$ 
+```
+
+
 
 
 
