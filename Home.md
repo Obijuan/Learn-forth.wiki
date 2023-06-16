@@ -3975,4 +3975,33 @@ S"   HOLI-1" 30 HEADER CR
  ok
 ```
 
+En el rvForth funciona, pero no S" no se puede usar directamente en el intérprete (todavía) sino compilado como parte de otra palabra. Usamos la palabra de prueba T: `: T S"   HOLI-1" 30 HEADER CR ;`. Y ahora sí que funciona bien:
 
+```forth
+obijuan@Hoth:~/Develop/RiscvForth
+$ ./riscvforth.sh 
+RiscvForth v0.1  15 Jun 2023
+ ok
+: UHLINE 226 EMIT 148 EMIT 128 EMIT 0 EMIT ;
+: HLI NE ( x -- ) 0 DO UHLINE LOOP ; ok
+
+  ok
+: HEADER ( addr u len -- ) CR DUP HLINE CR ROT ROT TYPE CR  HLINE CR ;
+  ok
+: T S"   HOLI-1" 30 HEADER CR ;
+  ok
+T
+ 
+──────────────────────────────
+  HOLI-1
+──────────────────────────────
+
+ ok
+T
+ 
+──────────────────────────────
+  HOLI-1
+──────────────────────────────
+
+ ok
+```
