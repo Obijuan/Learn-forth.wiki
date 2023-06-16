@@ -3699,4 +3699,101 @@ Definimos la palabra `UHLINE`. Es el caracter unicode `─`:
 ```forth
 : UHLINE 226 EMIT 148 EMIT 128 EMIT ;
 ```
+Si lo probamos en gforth, efectivamente sale el caracter de linea:
+
+```forth
+226 emit 148 emit 128 emit ─ ok
+```
+
+Sin embargo, al probarlo en el riscvForth salen caracteres raros. Tanto para la línea como para la ñ. Vamos a probarlo con la ñ por facilidad:
+(Metemos los números de la ñ en decimal, 0xc3=195, 0xb1=177
+
+```forth
+195 EMIT 177 EMIT
+ Ã± ok
+```
+
+Hay que solucionar este bug...
+
+## 2023-06-16
+
+### Caracteres Unicode
+
+Para solucionar el bug he probado este programa directamente en el RARs, para imprimir una cadena con la letra ñ:
+
+```asm
+
+	.data
+msg:	.string "ñ"
+msg2:    .byte 0xc3, 0xb1, 0  #-- ñ en bytes
+
+	.text
+	
+	#-- Imprimir ñ como cadena
+	la a0, msg
+	li a7, 4
+	ecall
+	
+	#-- Imprimir ñ como cadena, pero con bytes separados
+	la a0, msg2
+	li a7, 4
+	ecall
+	
+	#-- Imprimir la ñ imprimiendo sus dos caracteres aislados
+	li a0, 0xc3 
+	li a7, 11
+	ecall
+	
+	li a0, 0xb1
+	li a7, 11
+	ecall
+	
+	
+	li a7, 10
+	ecall
+```
+
+Y este es el resultado:
+
+```
+ññÃ±
+-- program is finished running (0) --
+```
+
+Conclusión: para impriir caracteres unicode hay que hacerlo llamando al servicio de impresión de cadenas, y NO carácter a carácter
+
+Así que voy a definir la palabra `XEMIT` para emitir todos los bytes del carácter unicode. En el forth estándar, se le pasa como parámetro el código unicode... sin embargo, en mi implementación voy a meter directamente los códigos ya traducidos. Para la ñ el número a enviar será el 0xc3b1 (enviando primero el c3 y luego el b1)
+
+Para unificar voy a hacer pruebas también con el carácter de línea horizontal:
+
+```asm
+
+
+	.data
+msg:	.string "─"
+msg2:    .byte 0xe2, 0x94, 0x80, 0 
+
+	.text
+	
+	#-- Imprimi como cadena
+	la a0, msg
+	li a7, 4
+	ecall
+	
+	#-- Imprimir como cadena, pero con bytes separados
+	la a0, msg2
+	li a7, 4
+	ecall
+	
+	
+	li a7, 10
+	ecall
+```
+
+Este es el resultado:
+
+```
+──
+-- program is finished running (0) --
+```
 
