@@ -3797,3 +3797,9 @@ Este es el resultado:
 -- program is finished running (0) --
 ```
 
+Los bytes los voy a imprimir empezando por el menos significativo. Así, para imprimir los siguienets caracteres hay que enviar los códigos indicados:
+
+* Letra ñ:  0x00b1c3
+* Caracter ─: 0x008094e2
+
+
