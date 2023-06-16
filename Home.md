@@ -3930,7 +3930,7 @@ Antes de seguir implementando más cosas en el RiscForth, voy a frikear un poco 
 ```
 Este es el resultado:
 
-```
+```FORTH
 obijuan@Hoth:~
 $ gforth
 Gforth 0.7.3, Copyright (C) 1995-2008 Free Software Foundation, Inc.
