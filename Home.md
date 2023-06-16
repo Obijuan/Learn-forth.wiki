@@ -3945,7 +3945,8 @@ obijuan@Hoth:~
 $
 ```
 
-```
+
+```forth
 obijuan@Hoth:~/Develop/RiscvForth
 $ ./riscvforth.sh 
 RiscvForth v0.1  15 Jun 2023
