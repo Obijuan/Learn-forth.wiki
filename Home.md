@@ -3867,3 +3867,84 @@ Esto funcionará siempre y cuando en los caracteres unicodes a imprimir no haya 
 
 Creo que lo voy a implementar...
 
+Siiiii..... Esto ya funciona enel riscvForth:
+
+```forth
+$ ./riscvforth.sh 
+RiscvForth v0.1  15 Jun 2023
+ ok
+226 EMIT 148 EMIT 128 EMIT 0 EMIT
+ ─ ok
+BYE
+ obijuan@Hoth:~/Develop/RiscvForth
+$ 
+```
+
+Por tanto, la siguiente definición de `UHLINE` debería funcionar en ambos forths:
+
+```forth
+: UHLINE 226 EMIT 148 EMIT 128 EMIT 0 EMIT ;
+```
+
+Vamos a coprobarlo...
+
+```forth
+obijuan@Hoth:~
+$ gforth
+Gforth 0.7.3, Copyright (C) 1995-2008 Free Software Foundation, Inc.
+Gforth comes with ABSOLUTELY NO WARRANTY; for details type `license'
+Type `bye' to exit
+: UHLINE 226 EMIT 148 EMIT 128 EMIT 0 EMIT ;  ok
+UHLINE CR ─
+ ok
+BYE 
+obijuan@Hoth:~
+$ 
+```
+
+```forth
+obijuan@Hoth:~/Develop/RiscvForth
+$ ./riscvforth.sh 
+RiscvForth v0.1  15 Jun 2023
+ ok
+: UHLINE 226 EMIT 148 EMIT 128 EMIT 0 EMIT ;
+  ok
+UHLINE CR
+ ─
+ ok
+BYE
+ obijuan@Hoth:~/Develop/RiscvForth
+$ 
+```
+
+Siiiiiii!!!!!!!
+
+### Líneas horizontales
+
+Antes de seguir implementando más cosas en el RiscForth, voy a frikear un poco con Forth, para aprender. Voy a definir la palabra HLINE para dibujar una línea de x caracteres, donde x está en la pila. Lo hago primero en gforth y luego compruebo en rvForth
+
+```forth
+: UHLINE 226 EMIT 148 EMIT 128 EMIT 0 EMIT ;
+: HLINE ( x -- ) 0 DO UHLINE LOOP ;
+10 HLINE
+```
+Este es el resultado:
+
+```
+obijuan@Hoth:~
+$ gforth
+Gforth 0.7.3, Copyright (C) 1995-2008 Free Software Foundation, Inc.
+Gforth comes with ABSOLUTELY NO WARRANTY; for details type `license'
+Type `bye' to exit
+: UHLINE 226 EMIT 148 EMIT 128 EMIT 0 EMIT ;  ok
+UHLINE ─ ok
+: HLINE ( x -- ) 0 DO UHLINE LOOP ;  ok
+10 HLINE ────────── ok
+BYE 
+obijuan@Hoth:~
+$
+```
+
+
+
+
