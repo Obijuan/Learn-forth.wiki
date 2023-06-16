@@ -3802,4 +3802,12 @@ Los bytes los voy a imprimir empezando por el menos significativo. Así, para im
 * Letra ñ:  0x00b1c3
 * Caracter ─: 0x008094e2
 
+Sin embargo, como con el RARs tengo el problema de no poder meter números junto con el código, la llamada a xemit la vamos a hacer metiendo el número como bytes. Dado que el unicode es de longitud variable, siepre el primer numero será un 0 (que indica el final), así, para impmrimir los caracteres anteriores las llamadas a xemit serán:
+
+* Letra ñ: 0 b1 c3 xemit
+* Caracter ─: 00 80 94 e2 xemit
+
+¡Vamos a implementarlo!
+
+
 
