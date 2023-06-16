@@ -3844,3 +3844,26 @@ $
 ```
 
 ¡FUNCIONA!  uueeeeeeeee
+
+La putada es que el XEMIT del riscvForth es diferente del estándar... y por tanto la palabra UHLINE hay que definirla de manera diferente en riscvForth y en gforth... 
+
+Estoy pensando que tal vez pueda modificar el comportamiento de emit de riscv para pueda imprimir tanto caracteres normales como unicode. Si en el gforth ejecuto este comando, se imprime la línea horizontal:
+
+```forth
+226 emit 148 emit 128 emit 0 emit ─ ok
+```
+
+(Nótese que he añadido el 0 al final)
+
+Bien, puedo incluir una máquina de estados en el emit del riscvForth tal que permita enviar los dos tipos de caracteres: ASCII y unicode. El comportamiento sería algo así:
+
+* Inicialment estamos en modo ascii
+* Si el caracter recibido es menor a 128, se imprime como caracter ascii normal
+* Si el caracter recibido es mayor o igual a 128 se pasa a modo unicode y este caracter se guarda en la zona unicode (y no se emite nada todavia)
+* Si ahora llega el caracter 0, se gudarda en la zona unicode, se imprime como cadena y se retorna al modo ascii. Usamos el 0 para delimitar el fin del unicode
+* Si estando en modo unicode llega cualquier byte, se almacena en la zona unicode
+
+Esto funcionará siempre y cuando en los caracteres unicodes a imprimir no haya 0s intermedios... 
+
+Creo que lo voy a implementar...
+
