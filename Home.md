@@ -4016,4 +4016,22 @@ Ya tengo las varibles y constantes implementadas. Para comprobar que está todo 
 
 Voy a empezar por la palabra `T{` y añadiendo sus dependencias. Lo voy a compilar a mano, más que meterlo en el modo interactivo...
 
+LISTO!!!!!!
 
+```forth
+obijuan@Hoth:~/Develop/RiscvForth
+$ ./riscvforth.sh 
+RiscvForth v0.1  15 Jun 2023
+ ok
+T{ 1 2 -> }T
+ WRONG NUMBER OF RESULTS ok
+T{ 1 2 -> 1 2 }T
+  ok
+T{ 1 2 -> 1 1 }T
+ INCORRECT RESULT  ok
+T{ 1 1 + -> 2 }T
+  ok
+BYE
+ obijuan@Hoth:~/Develop/RiscvForth
+$ 
+```
