@@ -4014,5 +4014,6 @@ Estoy implementando las variables, haciendo refactorización. He encontrado un p
 
 Ya tengo las varibles y constantes implementadas. Para comprobar que está todo ok, voy a ir migrando el programa de test ttester.fs al rvForth. El programa completo está aquí:  https://forth-standard.org/standard/testsuite
 
-Voy a empezar por la palabra `T{` y añadiendo sus dependencias
+Voy a empezar por la palabra `T{` y añadiendo sus dependencias. Lo voy a compilar a mano, más que meterlo en el modo interactivo...
+
 
