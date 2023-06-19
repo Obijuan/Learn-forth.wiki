@@ -4010,3 +4010,9 @@ T
 
 Estoy implementando las variables, haciendo refactorización. He encontrado un problema con la implementacińo actual. Variables aisladas se pueden crear y usar con normalidad, pero si ahora queremos por ejemplo crear un array de 10 celdas no es posible. Esto es debido a que al reservar espacio, la variable debe estar justo al final del diccionario... pero en la implementación actual se meten las instrucciones de retorno... Hay que modificar el doval actual para que tras el jal sólo haya variables...
 
+## 2023-06-19
+
+Ya tengo las varibles y constantes implementadas. Para comprobar que está todo ok, voy a ir migrando el programa de test ttester.fs al rvForth. El programa completo está aquí:  https://forth-standard.org/standard/testsuite
+
+Voy a empezar por la palabra `T{` y añadiendo sus dependencias
+
