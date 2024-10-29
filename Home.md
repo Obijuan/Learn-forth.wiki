@@ -4035,3 +4035,26 @@ BYE
  obijuan@Hoth:~/Develop/RiscvForth
 $ 
 ```
+
+-----
+# Forth REVOLUTIONS!
+
+## 2024-10-29
+
+A través de Mastodón encontré hace unas semanas esta implementación de Forth para RiscV:
+
+https://github.com/jjyr/jonesforth_riscv
+
+Pero lo más interesante NO es eso, SINO QUE ES UN TUTORIAL!!!. Lo que quiero hacer es reproducirlo para entenderlo bien, e implementarlo en mi riscv. A ver si consigo de una vez entenderlo todo bien
+
+El tutorial está aquí:
+
+https://github.com/jjyr/jonesforth_riscv/blob/master/jonesforth.S
+
+Está hecho para un riscv64... El RARs lo permite... así que igual lo pruebo tal cual, adaptándolo al RARS, y luego lo migro a 32 bits para ejecutarlo en un RISCV de verdad
+
+He encontrado este mismo forth para un risv32:
+
+https://github.com/hansfbaier/jonesforth_riscv32
+
+Aunque el tutorial que voy a hacer es para el RV64... lo voy a ir migrando a RV32 según lo hago
