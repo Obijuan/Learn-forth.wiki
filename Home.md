@@ -4253,7 +4253,16 @@ La clave ahora es que el mismo programa de antes se puede representar mediante u
 prog: .word pa, pb, pc, exit
 ```
 
+Para implementar cada una de las funciones lo hacemos en ensamblador, y hay que terminar con una serie de instrucciones que tienen el efecto de pasar a la siguiente instrucciones: ejecutar la siguiente instrucción
 
+```asm
+lw a0, 0(s1)    #-- a0: Direccion de la siguiente subrutina
+addi s1, s1, 4  #-- s1: Apunta a la siguiente 
+mv t0,a0        #lw t0, 0(a0)
+jalr t0		#-- Ejecutarla!
+```
+
+Estas instrucciones la metemos en la macro **NEXT**
 
 🚧
 (DEBUG)  
