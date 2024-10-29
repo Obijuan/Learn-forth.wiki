@@ -4358,6 +4358,7 @@ ABC
 obijuan@JANEL:~/Develop/Learn-forth/Log/2024-10-29$ 
 ```
 
+Las funciones que estamos escribiendo se llaman **funciones primitivas** (porque están implementadas en ensamblador). TODAS las funciones primitivas tienen que terminar con **NEXT**
 
 🚧
 (DEBUG)  
