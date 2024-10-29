@@ -4237,7 +4237,23 @@ exit:
     #-- Terminar
 	li a7, EXIT
 	ecall
-
 ```
+
+Al ejecutarlo se obtiene el mismo resultado que con el programa anterior:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-10-29$ ./run.sh 02-main.s 
+ABC
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-10-29$
+```
+
+La clave ahora es que el mismo programa de antes se puede representar mediante una lista de direcciones (etiquetas). Cada etiqueta es el nombre de la "instrucción" (Palabra) que se quiere ejecutar
+
+```asm
+prog: .word pa, pb, pc, exit
+```
+
+
+
 🚧
 (DEBUG)  
