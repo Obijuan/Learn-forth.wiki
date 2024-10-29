@@ -4578,6 +4578,11 @@ ABC
 obijuan@JANEL:~/Develop/Learn-forth/Log/2024-10-29$ 
 ```
 
+Las palabras escritas en FORTH necesitan su propio intérprete. Una de las cosas que tiene que hacer este intérprete es gestionar la pila de retorno (pila R). S1 apunta a la siguiente instrucción, pero si la instrucción actual está en Forth, a su vez estará formada por otra lista de palabras, porque necesita usar S1 como puntero. Por ello hay que guardarlo en la pila
+
+Utilizamos el registro **fp** para la pila R
+
+El intérprete para instrucciones FORTH se llama DOCOL
 
 🚧
 (DEBUG)  
