@@ -4058,3 +4058,83 @@ He encontrado este mismo forth para un risv32:
 https://github.com/hansfbaier/jonesforth_riscv32
 
 Aunque el tutorial que voy a hacer es para el RV64... lo voy a ir migrando a RV32 según lo hago
+
+Siguiendo la idea del tutorial, vamos a realizar primero un programa que simplemente llame a 3 funciones. La última de ellas llama a EXIT y termina
+
+Empezamos por un programa que simplemente llama a 3 subrutinas y termina. La cuarta subrutina llama directamente al servicio EXIT del sistema operativo
+
+* Fichero: `01-main.s`
+
+```asm
+#-- JonesForth. Fundamentos de Forth
+#-- En este primer ejemplo se llama a 3 subrutinas
+
+	#-- Servicios del sistema operativo del RARs
+	.eqv EXIT 10        #-- Terminar
+	.eqv PRINT_CHAR 11  #-- Imprimir un caracter
+	
+	.text
+	
+	#-- Ejecutar las subrutinas
+	jal pa
+	jal pb
+	jal pc
+	jal exit
+	
+	#-- Nunca se retorna
+	
+#-------------------------------
+#-- pa: Imprimir el caracter A
+#-------------------------------
+pa:
+	#-- Imprimir caracter A
+	li a0, 'A'
+	li a7, PRINT_CHAR
+	ecall
+	
+	ret
+	
+#-------------------------------
+#-- pb: Imprimir el caracter B
+#-------------------------------
+pb:
+	#-- Imprimir caracter B
+	li a0, 'B'
+	li a7, PRINT_CHAR
+	ecall
+	
+	ret
+	
+	
+#-------------------------------
+#-- pc: Imprimir el caracter C
+#-------------------------------
+pc:
+	#-- Imprimir caracter C
+	li a0, 'C'
+	li a7, PRINT_CHAR
+	ecall
+	
+	ret
+	
+#--------------------
+#-- Terminar
+#--------------------
+exit:
+
+    li a0, '\n'
+    li a7, PRINT_CHAR
+    ecall
+    
+    #-- Terminar
+	li a7, EXIT
+	ecall
+```
+
+Al ejecutarlo se obtiene lo esperado:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-10-29$ ./run.sh 01-main.s 
+ABC
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-10-29$ 
+```
