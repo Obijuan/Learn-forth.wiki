@@ -5151,6 +5151,8 @@ TEST:  #-- No tiene codeword!!
     NEXT
 ```
 
+### Cheat Sheet
+
 ![](https://github.com/Obijuan/Learn-forth/blob/main/Log/2024-10-30/cheat-sheet.png)  
 
 🚧
