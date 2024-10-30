@@ -4919,5 +4919,11 @@ ABC
 obijuan@JANEL:~/Develop/Learn-forth/Log/2024-10-29$ 
 ```
 
+## 2024-10-30
+
+Voy a escribir código rápido y sucio para organizar las ideas... quiero tenerlo todo claro, e ir pasándolo a limpio en otra página de la wiki: una especie de tutorial, que iré refinando a medida que aprenda cosas... En este pongo las cosas en bruto de momento
+
+
+
 🚧
 (DEBUG)  
