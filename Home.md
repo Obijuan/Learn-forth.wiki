@@ -5081,10 +5081,8 @@ El conocimiento que tenemos hasta ahora se resume en **muy poco código**. Me da
 WORD1:  .word DOCOL  #-- Codeword
         .word WORD2
         .word WORD3
-         .
-         .
-         .
-        EXIT
+        ...
+        .word EXIT
 ```
 Donde WORD2 y WORD3 son bien palabras primitivas o palabras FOTH. Da igual
 
