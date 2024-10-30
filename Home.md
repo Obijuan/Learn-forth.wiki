@@ -5072,7 +5072,7 @@ main:
 return_stack_top:
 ```
 ### RESUMEN
-m
+
 El conocimiento que tenemos hasta ahora se resume en **muy poco código**. Me dan ganas de escribir una cheat-sheet de Forth...
 
 * **Definicion de palabras FORTH**
