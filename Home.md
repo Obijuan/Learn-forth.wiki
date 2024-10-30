@@ -4925,6 +4925,233 @@ Voy a escribir código rápido y sucio para organizar las ideas... quiero tenerl
 
 De momento estoy haciendo los ejemplos xx-test.s, empezando por el 01-test.s... Estoy escribiendo en los comentarios una especie de tutorial incremental. En cada nuevo programa de test se añade alguna mejora. Creo que se entiende muy muy bien. Esto lo escribiré en la wiki, pero de momento lo dejo en el código
 
+Tras hacer todos los ejemplos de test, con sus tutoriales... tenemos en 21-test.s un **MOTOR MINIMO DE FORTH**
+
+* Fichero: `21-test.s`
+
+```asm
+#-- Cambio/mejora: 
+#-- En este ejemplo no se ha añadido nada nuevo en el interprete
+#-- Lo que se hace es definir cuatro palabras que se recorren en 
+#-- profundidad. TEST llama a TEST2 que llama a TEST3 que a su vez  
+#-- llama a TEST4 y retorna. Se vuelve atrás hasta que se imprime A y B
+#-- desde la primera palabra, tras ejecutar TEST
+#--
+#-- La cadena impresa es AB, y luego se termina OK
+#--
+#-- Llegados a estsa punto YA tenemos un intérprete de FORTH
+#-- capaz de ejecutar palabras primitivas y palabras FORTH
+#-- Aunque en realidad NO hay palabras definidas del propio FORTH
+#-- todavía. Tenemos un MOTOR FORTH mínimo!!
+
+    .include "so.s"
+
+#---------------------------------------------------
+#-- Definimos las palabras de nuestro sistema
+#---------------------------------------------------
+    .data
+
+    #-- Primera Palabra de prueba a Ejecutar
+    #-- Como es la primera es "especial". Su configuracion
+    #-- es diferente a la de las demas
+    #-- No tiene codeword propio
+TEST:   
+    .word TEST2  
+    .word W1
+    .word W2
+    .word EX
+
+TEST2:
+    .word DOCOL
+    .word TEST3
+    .word EXIT
+
+TEST3:
+    .word DOCOL
+    .word TEST4
+    .word EXIT
+
+TEST4:
+    .word DOCOL
+    .word EXIT
+
+#------------------------
+#-- W1: Imprimir A
+#------------------------
+    .data
+W1: .word code_W1   #-- Codeword: Direccion codigo ejecutable
+    #-- Implementacion de W1
+    .text
+code_W1:
+   SO_PRINT_CHAR('A')
+   NEXT     #-- Ejecutar siguiente instruccion
+
+#-----------------------
+# W2: Imprimir B 
+#-----------------------
+    .data
+W2: .word code_W2   #-- Codeword
+    .text
+code_W2:
+   SO_PRINT_CHAR('B')
+   NEXT  
+
+#-----------------------
+# EX: Terminar
+#-----------------------
+    .data
+EX: .word code_EX   #-- Codeword 
+    .text
+code_EX:
+   SO_PRINT_CHAR('\n')
+   SO_EXIT
+   #-- Es una instruccion especial
+   #-- Se termina, por lo que NO se llama a NEXT
+
+#--------------------------------------------------------------------
+# EXIT. Palabra que se tiene que ejecutar al final de la definicion
+# de una palabra NO primitiva
+#--------------------------------------------------------------------
+    .data
+EXIT: .word code_EXIT  #-- Codeword
+    .text
+code_EXIT:
+
+    #-- Recuperar s1 de la pila
+    lw s1, 0(fp)
+
+    #-- Restaurar pila R
+    addi fp,fp,4
+
+    #-- Ejecutar siguiente instruccion!
+    NEXT
+
+#-----------------------
+#-- DOCOL
+#-- NO es una palabra de Forth. Es directamente codigo
+#-- maquina que dice como ejecutar una palabra no primitiva
+#-----------------------
+.text
+DOCOL:
+   addi fp,fp,-4  #-- Generar espacio en la pila R
+   sw s1, 0(fp)   #-- Almacenar s1 en la pila R
+
+   #-- a0 apunta a DOCOL, cuando se empieza a ejecutar
+   #-- Si le sumamos 4, apunta a la siguiente palabra
+   #-- (Una palabra que empieza por DOCOL esta formada por varias
+   #-- palabras. Es decir, que tras DOCOL hay una palabra seguro)
+   #-- Hacemos que s1 apunte a esa siguiente palabra
+   addi s1, a0, 4  #-- S1 apunta a la siguiente palabra tras DOCOL
+
+   #-- Ejecutar la siguiente instruccion!
+   NEXT
+
+#-------------------------------------------
+#-- Programa principal
+#-- ARRANCA AQUI!!!!
+#-------------------------------------------
+    .text
+    .global main
+main:
+
+    #-- Inicializar el puntero de pila R
+	la fp, return_stack_top 
+
+    #-- S1 apunta la primera palabra a ejecutar (W1)    
+    la s1,TEST  #-- s1 apunta a la Variable con la palabra a ejecutar
+                #-- s1 es el IP (Puntero de instruccion)
+
+    #-- Ejecutar primera instruccion (W1)
+    NEXT  #-- Ejecuta la instruccion apuntada por s1
+          #-- y Apuntar a la siguiente
+
+    #-- Nunca llega aqui!!!!!
+
+    .data
+    .space 40
+return_stack_top:
+```
+### RESUMEN
+m
+El conocimiento que tenemos hasta ahora se resume en **muy poco código**. Me dan ganas de escribir una cheat-sheet de Forth...
+
+* **Definicion de palabras FORTH**
+```asm
+        .data
+WORD1:  .word DOCOL  #-- Codeword
+        .word WORD2
+        .word WORD3
+         .
+         .
+         .
+        EXIT
+```
+Donde WORD2 y WORD3 son bien palabras primitivas o palabras FOTH. Da igual
+
+* **Definición de palabras primitivas**
+
+```asm
+    .data
+W1: .word code_W1  #-- Codeword
+    .text
+code_word:
+    #-- Instruccion asm 1
+    #-- Instruccion asm 2
+    #-- ....
+    NEXT
+```
+* **MACRO NEXT**
+```asm
+    lw  a0,0(s1)
+    addi s1,s1,4
+    lw t0,0(a0)
+    jalr t0
+```
+* **DOCOL**: Código en asm
+
+```asm
+      .text
+DOCOL: addi fp,fp,-4
+       sw s1,0(fp)
+       add s1,a0,4
+       NEXT
+```
+
+* **Palabra primitiva EXIT**
+```asm
+    .data
+EXIT: .word code_exit
+    .text
+code_exit:
+    lw s1, 0(fp)
+    addi fp,fp,4
+    NEXT
+```
+
+* **Palabra inicial**
+
+Esta palabra se define de manera distinta al resto. No tiene DOCOL ni EXIT
+
+```asm
+    .data
+TEST:  #-- No tiene codeword!!
+    .word WORD1
+    .word WORD2
+    ...
+```
+
+* **Arranque del intérprete**
+
+```asm
+    .text
+
+    #-- Configurar pila R
+    la fp, return_stack_top 
+
+    #-- Comenzar ejecucion de palabra especial TEST
+    la s1, TEST
+    NEXT
+```
 
 🚧
 (DEBUG)  
