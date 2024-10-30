@@ -4923,6 +4923,7 @@ obijuan@JANEL:~/Develop/Learn-forth/Log/2024-10-29$
 
 Voy a escribir código rápido y sucio para organizar las ideas... quiero tenerlo todo claro, e ir pasándolo a limpio en otra página de la wiki: una especie de tutorial, que iré refinando a medida que aprenda cosas... En este pongo las cosas en bruto de momento
 
+De momento estoy haciendo los ejemplos xx-test.s, empezando por el 01-test.s... Estoy escribiendo en los comentarios una especie de tutorial incremental. En cada nuevo programa de test se añade alguna mejora. Creo que se entiende muy muy bien. Esto lo escribiré en la wiki, pero de momento lo dejo en el código
 
 
 🚧
