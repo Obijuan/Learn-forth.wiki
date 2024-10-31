@@ -5172,6 +5172,9 @@ También he probado con la biblioteca que hice en C hace mucho: [consola_io](htt
 
 Por ese camino nada... sólo me queda una cosa por probar.. utilizar la llamada al sistema read del rars, que es la misma que usa el forth... a ver si saco algo en claro...
 
+Siiiiiiiiiiiiiii!! Joder... siiiiiiiiiiiiiiiiii!!!!  Con el servidio READ (63) del RARS sí que funciona. Le he puesto que la cantidad máxima de caracteres a leer sea 1, y me devuelve el control... cojonudo!! Ya puedo seguir implementando KEY!
+
+He tenido que cerrar el terminal y abrir uno nuevo y... el ejemplo 26 se ha vuelto bloqueante!!! Así que en realidad el comando `stty` sí que es necesario!!!. Lo he añadido en el `run.sh`
 
 🚧 TODO 🚧
 (DEBUG)  
