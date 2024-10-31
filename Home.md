@@ -5176,7 +5176,7 @@ Siiiiiiiiiiiiiii!! Joder... siiiiiiiiiiiiiiiiii!!!!  Con el servidio READ (63) d
 
 He tenido que cerrar el terminal y abrir uno nuevo y... el ejemplo 26 se ha vuelto bloqueante!!! Así que en realidad el comando `stty` sí que es necesario!!!. Lo he añadido en el `run.sh`
 
-🚧 TODO 🚧
+🚧 TODO 🚧  
 (DEBUG)  
 
 * ">DFA"
