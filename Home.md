@@ -5179,6 +5179,8 @@ He tenido que cerrar el terminal y abrir uno nuevo y... el ejemplo 26 se ha vuel
 🚧 TODO 🚧
 (DEBUG)  
 
+* >DFA
+* Compilador
 * Variables
 * Constantes
 * Diccionario
