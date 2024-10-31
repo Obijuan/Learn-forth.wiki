@@ -5155,6 +5155,10 @@ TEST:  #-- No tiene codeword!!
 
 ![](https://github.com/Obijuan/Learn-forth/blob/main/Log/2024-10-30/cheat-sheet.png)  
 
+## 2024-10-31
+
+Me apetece implementar la E/S, para que los programas empiecen a ser interactivos...
+
 🚧 TODO 🚧
 (DEBUG)  
 
