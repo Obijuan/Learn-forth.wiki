@@ -5158,6 +5158,10 @@ TEST:  #-- No tiene codeword!!
 ## 2024-10-31
 
 Me apetece implementar la E/S, para que los programas empiecen a ser interactivos...
+Estoy implementando KEY. Para simplificar elimino el buffer de entrada y llamo directamente al servicio READ_CHAR del RARS. Dentro del simulador funciona muy bien: Cada vez que se aprieta una tecla se devuelve el control... PERO no es así cuando se ejecuta desde la consola de linux. Por cada caracter hay que darle al ENTER, lo cual es una mierda...
+
+De momento puedo tirar con el simulador, pero voy a pensar en una solución para lo de la consola... Tal vez, antes de llamar al rars hay que configurar la consola para que devuelva el control al recibir un caracter... Existe algun comando linux para hacerlo?
+
 
 🚧 TODO 🚧
 (DEBUG)  
