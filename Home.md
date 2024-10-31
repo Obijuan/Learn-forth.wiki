@@ -5155,5 +5155,13 @@ TEST:  #-- No tiene codeword!!
 
 ![](https://github.com/Obijuan/Learn-forth/blob/main/Log/2024-10-30/cheat-sheet.png)  
 
-🚧
+🚧 TODO 🚧
 (DEBUG)  
+
+* Variables
+* Constantes
+* Entrada/salida
+* Diccionario
+* busquedas en diccionario
+* Interprete!!
+
