@@ -5162,6 +5162,16 @@ Estoy implementando KEY. Para simplificar elimino el buffer de entrada y llamo d
 
 De momento puedo tirar con el simulador, pero voy a pensar en una solución para lo de la consola... Tal vez, antes de llamar al rars hay que configurar la consola para que devuelva el control al recibir un caracter... Existe algun comando linux para hacerlo?
 
+He encontrado el comando, pero no funciona:
+
+```bash
+stty -icanon min 1 -echo
+```
+
+También he probado con la biblioteca que hice en C hace mucho: [consola_io](http://www.iearobotics.com/personal/juan/proyectos/consola_io/consola_io.html). Configura la consola para acceso directo, pero nada. Viendo el código veo que hay metido un timeout en select... vamos que la magia no está en la configuración de stdin, sino en el select...
+
+Por ese camino nada... sólo me queda una cosa por probar.. utilizar la llamada al sistema read del rars, que es la misma que usa el forth... a ver si saco algo en claro...
+
 
 🚧 TODO 🚧
 (DEBUG)  
