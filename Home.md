@@ -5181,7 +5181,6 @@ He tenido que cerrar el terminal y abrir uno nuevo y... el ejemplo 26 se ha vuel
 
 * Variables
 * Constantes
-* Entrada/salida
 * Diccionario
 * busquedas en diccionario
 * Interprete!!
