@@ -5198,6 +5198,28 @@ En una entrada en el diccionario como esta:
 	  LATEST  				         Apunta a la codeword de DUP
 ```
 
+Lo podemos representar así:
+
+```
+                                                                  +-------------------------------+
+                                                         +------->|  Inst. Codigo maquina DOCOL   |
+                                                         |        +-------------------------------+
+        +---------+---+---+---+---+---+---+---+---+------|-----+------------+------------+------------+
+	| LINK    | 6 | D | O | U | B | L | E | 0 | DOCOL      | DUP        | +          | EXIT       |
+	+---------+---+---+---+---+---+---+---+---+------------+--|---------+------------+------------+
+                                           +----------------------+
+                                           |
+                                           V
+        +---------+---+---+---+---+---+------------+  ------------------------------------+
+	| LINK    | 3 | D | U | P | 0 | Code_Dup   |  | Inst. codigo maquina DUP          |
+	+---------+---+---+---+---+---+----|-------+  --^---------------------------------+
+                                           |            |
+                                           +------------+
+
+Todo está en el segmento de datos, salvo los trozos separados que contienen el código máquina, que están en el segmento de código
+En el caso de compilar una palabra Forth, el único código máquina que hay es el de DOCOL
+```
+
 🚧 TODO 🚧  
 (DEBUG)  
 
