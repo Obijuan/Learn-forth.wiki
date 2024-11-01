@@ -5223,9 +5223,10 @@ En el caso de compilar una palabra Forth, el único código máquina que hay es 
 🚧 TODO 🚧  
 (DEBUG)  
 
-* Compilador
+* Palabras de acceso a memoria
 * Variables
 * Constantes
+* Compilador
 * Diccionario
 * busquedas en diccionario
 * Interprete!!
