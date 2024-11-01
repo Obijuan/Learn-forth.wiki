@@ -5220,6 +5220,9 @@ Todo está en el segmento de datos, salvo los trozos separados que contienen el 
 En el caso de compilar una palabra Forth, el único código máquina que hay es el de DOCOL
 ```
 
+Para continuar con la implementación del compilador hay que implementar primero las variables y constantes.   
+Ya tengo las variables...
+
 🚧 TODO 🚧  
 (DEBUG)  
 
