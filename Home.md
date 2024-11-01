@@ -5178,12 +5178,29 @@ He tenido que cerrar el terminal y abrir uno nuevo y... el ejemplo 26 se ha vuel
 
 ## 2024-11-01
 
+Voy a empezar a ver la parte del compilador. La idea la verdad es que la explica Jones muy bien en su tutorial... Tenemos que convertir un trozo de texto como este:
 
+```forth
+: DOUBLE DUP + ; 
+```
+
+En una entrada en el diccionario como esta:
+
+```
+    Puntero a la siguiente palabra
+	   ^
+	   |
+	+--|------+---+---+---+---+---+---+---+---+------------+------------+------------+------------+
+	| LINK    | 6 | D | O | U | B | L | E | 0 | DOCOL      | DUP        | +          | EXIT       |
+	+---------+---+---+---+---+---+---+---+---+------------+--|---------+------------+------------+
+	   ^       len                         pad  codeword      |
+	   |							  V
+	  LATEST  				         Apunta a la codeword de DUP
+```
 
 🚧 TODO 🚧  
 (DEBUG)  
 
-* ">DFA"
 * Compilador
 * Variables
 * Constantes
