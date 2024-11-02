@@ -5229,10 +5229,15 @@ Toca implementar las constantes... vamos al lío!
 Listo! Ya tengo todas las constantes del sistema implementadas. Faltan las llamadas al sistema, pero eso lo haré más adelante  
 Ya se podría implementar el compilador, pero prefiero implementar primero el **intérprete**, para probar directamente en la línea de comandos, y no tener que estar añadiendo casos de prueba en el propio código... así que... ¡vamos a por ello! Aquí es cuando las cosas se empiezan a poner muy interesantes
 
+El intérprete básico ya está listo: palabra INTERPRET. Para terminar de funcionar se necesita la palabra QUIT que es la que ejecuta en un bucle infinito INTERPRET. Pero para implementar QUIT hay que implementar primero BRANCH
+
 🚧 TODO 🚧  
 (DEBUG)  
 
+* Palabra: BRANCH
+* Palabra: QUIT
 * Intérprete
+* BYE
 * Compilador
 * Diccionario
 
