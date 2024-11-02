@@ -5231,13 +5231,20 @@ Ya se podría implementar el compilador, pero prefiero implementar primero el **
 
 El intérprete básico ya está listo: palabra INTERPRET. Para terminar de funcionar se necesita la palabra QUIT que es la que ejecuta en un bucle infinito INTERPRET. Pero para implementar QUIT hay que implementar primero BRANCH
 
+Listo! Ya está funcionando el primer intérprete! De momento hay pocas palabras en el diccionario por lo que se puede hacer poco
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-02$ ./run.sh 37-test.s 
+1
+2
+HI
+<3> 1 2 5
+BYE
+```
+
 🚧 TODO 🚧  
 (DEBUG)  
 
-* Palabra: BRANCH
-* Palabra: QUIT
-* Intérprete
-* BYE
 * Compilador
 * Diccionario
 
