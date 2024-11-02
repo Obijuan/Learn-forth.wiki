@@ -5223,12 +5223,17 @@ En el caso de compilar una palabra Forth, el único código máquina que hay es 
 Para continuar con la implementación del compilador hay que implementar primero las variables y constantes.   
 Ya tengo las variables...
 
+## 2024-11-02
+
+Toca implementar las constantes... vamos al lío!
+
 🚧 TODO 🚧  
 (DEBUG)  
 
 * Constantes
+* Intérprete
 * Compilador
 * Diccionario
 * busquedas en diccionario
-* Interprete!!
+
 
