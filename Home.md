@@ -5248,7 +5248,7 @@ Es el momento de ampliar el diccionario
 (DEBUG)  
 
 * Diccionario
-  * OVER
+  * ROT
 * Compilador
 
 
