@@ -5225,15 +5225,16 @@ Ya tengo las variables...
 
 ## 2024-11-02
 
-Toca implementar las constantes... vamos al lío!
+Toca implementar las constantes... vamos al lío!  
+Listo! Ya tengo todas las constantes del sistema implementadas. Faltan las llamadas al sistema, pero eso lo haré más adelante  
+Ya se podría implementar el compilador, pero prefiero implementar primero el **intérprete**, para probar directamente en la línea de comandos, y no tener que estar añadiendo casos de prueba en el propio código... así que... ¡vamos a por ello! Aquí es cuando las cosas se empiezan a poner muy interesantes
 
 🚧 TODO 🚧  
 (DEBUG)  
 
-* Constantes
 * Intérprete
 * Compilador
 * Diccionario
-* busquedas en diccionario
+
 
 
