@@ -5242,11 +5242,14 @@ HI
 BYE
 ```
 
+Es el momento de ampliar el diccionario
+
 🚧 TODO 🚧  
 (DEBUG)  
 
-* Compilador
 * Diccionario
+* Compilador
+
 
 
 
