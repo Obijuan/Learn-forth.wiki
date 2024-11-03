@@ -5248,6 +5248,44 @@ Es el momento de ampliar el diccionario
 
 La entrada no me funciona muy bien... La he implementando de una manera distinta a como estaba en el JoneForth, pero creo que ahora ya entiendo la implementación inicial... así que la voy a re-implementar!
 
+Listo! Ahora ya funciona la entrada estándard! Los programas de prueba los puedo poner en ficheros externos. He creado `test.f` con pruebas iniciales
+
+```forth
+\\-- Probando DOTS
+1 2 3 .S
+
+\\-- Probando DROP
+DROP DROP DROP .S
+
+\\-- Probando  SWAP
+5 6 .S SWAP .S DROP DROP .S
+
+\\-- Prueba de DUP
+5 .S DUP .S DROP DROP .S
+
+\\-- Prueba de OVER
+1 2 3 .S OVER .S DROP DROP DROP DROP .S 
+```
+
+Así es como se prueba:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-03$ ./run.sh 39-test.s < test.f
+<3> 1 2 3
+<0>
+<2> 5 6
+<2> 6 5
+<0>
+<1> 5
+<2> 5 5
+<0>
+<3> 1 2 3
+<4> 1 2 3 2
+<0>
+```
+
+
+
 🚧 TODO 🚧  
 (DEBUG)  
 
