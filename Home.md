@@ -5284,13 +5284,144 @@ obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-03$ ./run.sh 39-test.s < test.f
 <0>
 ```
 
+El programa de prueba va creciendo:
+
+```forth
+\\-- Probando DOTS
+1 2 3 .S
+
+\\-- Probando DROP
+DROP DROP DROP .S
+
+\\-- Probando  SWAP
+5 6 .S SWAP .S DROP DROP .S
+
+\\-- Prueba de DUP
+5 .S DUP .S DROP DROP .S
+
+\\-- Prueba de OVER
+1 2 3 .S OVER .S DROP DROP DROP DROP .S 
+
+\\-- Prueba de ROT
+10 20 1 2 3 .S ROT .S DROP DROP DROP DROP DROP .S
+
+\\-- Prueba de -ROT
+10 20 1 2 3 .S -ROT .S DROP DROP DROP DROP DROP .S
+
+\\-- Prueba de 2DROP
+10 1 2 .S 2DROP .S DROP .S
+
+\\-- Prueba de 2DUP
+10 1 2 .S 2DUP .S DROP DROP DROP DROP DROP .S
+
+\\-- Prueba de 2WAP
+10 1 2 3 4 .S 2SWAP .S DROP DROP DROP DROP DROP .S
+
+\\-- Prueba de ?DUP
+10 2 .S ?DUP .S DROP DROP DROP .S  \\-- Hay duplicacion
+10 0 .S ?DUP .S DROP DROP .S       \\-- No hay duplicacion
+
+\\-- Prueba de 1+
+5 .S 1+ .S DROP .S
+
+\\-- Prueba de 1-
+5 .S 1- .S DROP .S
+
+\\-- Prueba de 4+
+10 .S 4+ .S DROP .S
+
+\\-- Prueba de 4-
+12 .S 4- .S DROP .S
+
+\\-- Prueba de 8+
+8 .S 8+ .S DROP .S
+
+\\-- Prueba de 8-
+16 .S 8- .S DROP .S
+
+\\-- Operacion +
+1 1 .S + .S DROP .S
+
+\\-- Operacion -
+10 10 .S - .S DROP .S
+
+\\-- Operacion *
+7 3 .S * .S DROP .S
+```
+
+Y esta es su ejecución:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-03$ ./run.sh 40-test.s < test.f
+<3> 1 2 3
+<0>
+<2> 5 6
+<2> 6 5
+<0>
+<1> 5
+<2> 5 5
+<0>
+<3> 1 2 3
+<4> 1 2 3 2
+<0>
+<5> 10 20 1 2 3
+<5> 10 20 2 3 1
+<0>
+<5> 10 20 1 2 3
+<5> 10 20 3 1 2
+<0>
+<3> 10 1 2
+<1> 10
+<0>
+<3> 10 1 2
+<5> 10 1 2 1 2
+<0>
+<5> 10 1 2 3 4
+<5> 10 3 4 1 2
+<0>
+<2> 10 2
+<3> 10 2 2
+<0>
+<2> 10 0
+<2> 10 0
+<0>
+<1> 5
+<1> 6
+<0>
+<1> 5
+<1> 4
+<0>
+<1> 10
+<1> 14
+<0>
+<1> 12
+<1> 8
+<0>
+<1> 8
+<1> 16
+<0>
+<1> 16
+<1> 8
+<0>
+<2> 1 1
+<1> 2
+<0>
+<2> 10 10
+<1> 0
+<0>
+<2> 7 3
+<1> 21
+<0>
+
+Program terminated by calling exit
+```
 
 
 🚧 TODO 🚧  
 (DEBUG)  
 
 * Diccionario
-  * ROT
+  * /MOD
 * Compilador
 
 
