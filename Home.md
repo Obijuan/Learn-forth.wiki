@@ -5244,6 +5244,10 @@ BYE
 
 Es el momento de ampliar el diccionario
 
+## 2024-11-03
+
+La entrada no me funciona muy bien... La he implementando de una manera distinta a como estaba en el JoneForth, pero creo que ahora ya entiendo la implementación inicial... así que la voy a re-implementar!
+
 🚧 TODO 🚧  
 (DEBUG)  
 
