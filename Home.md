@@ -5415,6 +5415,8 @@ obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-03$ ./run.sh 40-test.s < test.f
 
 Program terminated by calling exit
 ```
+## 2024-11-04
+
 
 
 🚧 TODO 🚧  
