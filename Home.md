@@ -5417,13 +5417,14 @@ Program terminated by calling exit
 ```
 ## 2024-11-04
 
+Más palabras añadidas al diccionario, y pruebas en ficheros Forth externos
 
+## 2024-11-05
 
 🚧 TODO 🚧  
 (DEBUG)  
 
 * Diccionario
-  * /MOD
 * Compilador
 
 
