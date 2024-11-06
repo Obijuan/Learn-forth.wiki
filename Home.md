@@ -5425,14 +5425,25 @@ Todas las variables y constantes añadidas
 
 ## 2024-11-06
 
+El compilador ya empieza a funcionar!!!!
 
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-06$ ./run.sh 48-test.s 
+: UNO 1 ;
+: DOS UNO UNO + ;
+: TRES DOS UNO + ;
+: CUATRO TRES UNO + ;
+CUATRO .S
+<1> 4
+BYE
+
+
+Program terminated by calling exit
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-06$
+```
+Esto quiere decir que ya puedo empezar a probar programas en Forth!!!
+Todavía hay mucho que pulir y probar, pero pinta muy bien
 
 🚧 TODO 🚧  
 (DEBUG)  
-
-* Diccionario
-* Compilador
-
-
-
 
