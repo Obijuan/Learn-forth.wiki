@@ -5421,6 +5421,12 @@ Más palabras añadidas al diccionario, y pruebas en ficheros Forth externos
 
 ## 2024-11-05
 
+Todas las variables y constantes añadidas
+
+## 2024-11-06
+
+
+
 🚧 TODO 🚧  
 (DEBUG)  
 
