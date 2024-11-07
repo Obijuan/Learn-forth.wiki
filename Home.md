@@ -5444,6 +5444,8 @@ obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-06$
 Esto quiere decir que ya puedo empezar a probar programas en Forth!!!
 Todavía hay mucho que pulir y probar, pero pinta muy bien
 
+## 2024-11-07
+
 🚧 TODO 🚧  
 (DEBUG)  
 
