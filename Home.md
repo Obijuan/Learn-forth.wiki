@@ -5446,6 +5446,56 @@ Todavía hay mucho que pulir y probar, pero pinta muy bien
 
 ## 2024-11-07
 
+Ya está todo el fichero jonesforth.S implementado!
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-07$ ./run.sh 49-test.s < test-05.fs 
+<1> 49
+<0>
+<1> 268502696
+<0>
+<1> 4194304
+<0>
+<1> 128
+<0>
+<1> 32
+<0>
+<1> 31
+<0>
+<1> 1973
+<0>
+<1> 0
+<0>
+<1> 268502696
+<0>
+<1> 268502736
+<0>
+<1> 65
+<0>
+<2> 268502040 4
+<0>
+<1> 268502088
+<0>
+<1> 0
+<0>
+<1> 268502100
+<0>
+<1> 268502104
+<0>
+<0>
+<0>
+<0>
+<1> 268501140
+<0>
+<1> 65
+<0>
+<1> 134068006
+<0>
+5<0>
+```
+
+Así que ahora ya pasamos a FORTH!!!
+
 🚧 TODO 🚧  
 (DEBUG)  
 
