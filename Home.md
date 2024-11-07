@@ -5496,8 +5496,24 @@ obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-07$ ./run.sh 49-test.s < test-05
 
 Así que ahora ya pasamos a FORTH!!!
 
+El interprete en ensamblador es el 50-test.s. La ampliacion en Foth está en el fichero jonesforth.fs. Los ficheros de prueba siguen a partir de test-06.fs
+
+Para realizar las prueba usamos este comando:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-07$ cat jonesforth.fs test-06.fs | ./run.sh 50-test.s 
+<2> 10 5
+<1> 2
+<0>
+<2> 10 3
+<1> 1
+<0>
+
+Program terminated by calling exit
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-07$ 
+```
+
 🚧 TODO 🚧  
 (DEBUG)  
 
-* EXTENDING THE COMPILER
 
