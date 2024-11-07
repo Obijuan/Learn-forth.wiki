@@ -5513,7 +5513,10 @@ Program terminated by calling exit
 obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-07$ 
 ```
 
-Ya funciona el IF-THEN / IF-ELSE-THEN
+* Ya funciona el IF-THEN / IF-ELSE-THEN
+* Listo el BEGIN-UNTIL
+
+
 
 🚧 TODO 🚧  
 (DEBUG)  
