@@ -5516,6 +5516,62 @@ obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-07$
 * Ya funciona el IF-THEN / IF-ELSE-THEN
 * Listo el BEGIN-UNTIL
 
+## 2024-11-08
+
+Tengo pendiente hacer una recopilación de bibliografía interesante de Forth... de momento pongo lo que voy usando cada día.
+
+Este documento PDF está el libro "Introducción a Forth" de F.J Gil Chica, de la Universidad de Alicante:
+
+http://www.disc.ua.es/~gil/forth.pdf
+
+El texto está muy bien, y se aclaran un montón de conceptos que tenía un poco difusos. Lo interesante de estes libro es que implementa su propio Forth (en C), y luego lo extiende con el propio Forth. Esto es algo típico de los sistemas Forth: se crea un núcleo mínimo implementando a bajo nivel (típicamente en ensamblador del procesador a utilizar). Con este núcleo mínimo ya se tiene un intérprete y compilador minimos, con los que se puede extender el lenguaje para crear cosas más complejas
+
+El Forth creado por el auto es no estándar, y lo ha llamado Lézar. El núcleo contiene lo siguiente:
+
+* El compilador
+* El intérprete
+* Palabras primitivas. En total tiene definidas 66
+
+```forth
++ - * / mod and or = < > dup
+drop swap >r r> : , create
+does> immediate postpone [ ]
+tick execute if else then
+do loop +loop begin while
+repeat I break exit key char
+emit @ c@ ! c! c, date time
+open-file close-file parse
+read-line write-line channel
+restart rebuild ." allot M N
+. .s depth dd dc mark back
+```
+
+En el fichero lezar.f tiene definida la extensión del núcleo, implementado en FORTH. Estas son las palabras que contiene, 86:
+
+```forth
+cell cells rot -rot over nip
+tuck 2dup 3dup 2drop ndrop
+2swap cls plas 0= ?dup 0< 0>
+>= <= != 1+ 1- 2* negate abs
+^ fact << >> max min /mod
+variable constant +! n->dd
+[char] ESC[ at-xy cr cursor^
+cursor_ cursor> <cursor
+cursor^^ cursor__ cursor>>
+<<cursor page <# # #s #>
+hold sign type .r fill erase
+copy 2c@ compare accept <-X
+string strlen upcase? strup
+lowcase? strlow strscan used
+.time .date channels fr fw
+fa q+ q- q* q/ mcd reduce q.
+```
+
+En total tenemos un vocabulario de 66 + 86 = 152 palabras.
+Esto es muy interesante porque se pueden tener diferentes extensiones según lo que se quiera hacer... así podríamos tener diferentes FORTHs para hacer diferentes cosas...
+
+Voy a renombrar los nombres de los ficheros siguiendo con esta filosofía. El nuevo fichero con el nucleo mínimo lo voy a llamar **kernel.s**, y está implementado para el RISCV-32-bits. El fichero **kernel-ext.fs** es la extensión con el resto de palabras, ya definidas en Forth
+
 
 
 🚧 TODO 🚧  
