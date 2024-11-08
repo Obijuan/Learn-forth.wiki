@@ -5572,6 +5572,64 @@ Esto es muy interesante porque se pueden tener diferentes extensiones según lo 
 
 Voy a renombrar los nombres de los ficheros siguiendo con esta filosofía. El nuevo fichero con el nucleo mínimo lo voy a llamar **kernel.s**, y está implementado para el RISCV-32-bits. El fichero **kernel-ext.fs** es la extensión con el resto de palabras, ya definidas en Forth
 
+Para lanzar el Forth con el kernel extendido se ejecuta este comando:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-08$ ./forth.sh 
+.S
+<0>
+* 
+Program terminated by calling exit
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-08$
+```
+Se carga el kernel extendido y se pasa a **modo intérprete**. Para salir hay que apretar **Ctrl-D**
+
+El script redirecciona el fichero kernel-ext.fs y activa la salida estándard normal:
+
+```bash
+#!/bin/sh
+#-- Ejecutar el forth como interprete, incluyendo
+#-- todas sus palabras del nucleo y de la extension
+cat kernel-ext.fs $1 - | ./run_rars.sh kernel.s
+```
+
+Se le puede pasar opcionalmente como argumento el programa de test, que se cargará despues de haber cargado el kernel extendido:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-08$ ./forth.sh test-06.fs 
+<2> 10 5
+<1> 2
+<0>
+<2> 10 3
+<1> 1
+<0>
+
+
+
+   <0>
+<1> 73
+<1> -73
+<0>
+<2> 1 0
+<0>
+:<0>
+00AA<0>
+A<0>
+AB
+<0>
+B
+<0>
+A
+<0>
+B
+<0>
+AAAAA
+<0>
+AAAAAAAAAA
+<0>
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+<0>
+```
 
 
 🚧 TODO 🚧  
