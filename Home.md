@@ -5920,6 +5920,10 @@ Simulation terminated due to errors.
 ```
 Hay que depurar SEE a ver qué ocurre... Tener un decompilador es muy interesante...
 
+Para detectar el problema vamos a ir re-implementando SEE palabra por palabra, hasta que pete
+
+
+
 🚧 TODO 🚧  
 (DEBUG)  
 
