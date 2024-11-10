@@ -5650,6 +5650,58 @@ s A..Z )
 
 Aparece un Parse ERROR. Hay que descubrir de donde sale. El script forth carga el núcleo y su extensión. Así que el problema está en la extensión. Ponemos un **BYE** para salir, y detectar exactamente a partir de donde sale el PARSE ERROR
 
+ok... había dejado una parte sin comentar... ya está solucionado y al ejecutar Forth se carga el kernel extendido y vuelve al intérprete:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./forth.sh 
+1 1 + .S
+2 
+BYE
+
+
+Program terminated by calling exit
+
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$
+```
+En principio parece que funciona PERO... si  leemos una variable entonces PETA:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./forth.sh 
+STATE
+.S
+26850172Error in /home/obijuan/Develop/Learn-forth/Log/2024-11-10/kernel.s line 90->45: Runtime exception at 0x00400024: Load address not aligned to word boundary 0x0000000a
+
+Simulation terminated due to errors.
+```
+
+Parece que el error esta bien en la lectura de STATE (que es la primera variable definida), o bien en la ejecucion de .S. Lo primero que vamos a hacer es repetir el experimento pero SIN cargar la extension del kernel. Es decir, directamente en el nucleo mínimo. Allí utilizaremos el .S primitivo, implementado en ensamblador:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./run_rars.sh kernel.s
+STATE
+.S
+<1> 268501720
+
+BYE
+
+Program terminated by calling exit
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10
+```
+Vemos que sí funciona. Parece que el error está en .S. Pero podría ser que la propia ejecución de STATE sea la que joda todo. Voy a renombrar .S como _.S para diferenciar al .S ejecutado en el nucleo mínimo del que se ejecuta en el nucleo externo
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./run_rars.sh kernel.s
+STATE
+_.S
+<1> 268501720
+BYE
+
+
+Program terminated by calling exit
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ 
+```
+
+Voy a cambiar el _.S a hexadecimal, así podemos comprobar si las direcciones de las variables están alineadas, y las podemos buscar en el simulador
 
 
 🚧 TODO 🚧  
