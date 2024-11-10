@@ -5634,6 +5634,22 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
 En la version 50 del nucleo hay un bug, que tengo que estudiar y solucionar. La versión 50 la dejamos como esta, y pasamos a la 51 para hacer las modificaciones necesarias para solucionarlo
 
+El bug se reproduce así:
+
+```
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./forth.sh 
+PARSE ERROR
+s A..Z )
+                'A'
+        THEN
+        +
+        EMIT
+;
+...
+```
+
+Aparece un Parse ERROR. Hay que descubrir de donde sale. El script forth carga el núcleo y su extensión. Así que el problema está en la extensión. Ponemos un **BYE** para salir, y detectar exactamente a partir de donde sale el PARSE ERROR
+
 
 
 🚧 TODO 🚧  
