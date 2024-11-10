@@ -5630,6 +5630,10 @@ AAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <0>
 ```
+## 2024-11-10
+
+En la version 50 del nucleo hay un bug, que tengo que estudiar y solucionar. La versión 50 la dejamos como esta, y pasamos a la 51 para hacer las modificaciones necesarias para solucionarlo
+
 
 
 🚧 TODO 🚧  
