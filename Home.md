@@ -5922,7 +5922,38 @@ Hay que depurar SEE a ver qué ocurre... Tener un decompilador es muy interesant
 
 Para detectar el problema vamos a ir re-implementando SEE palabra por palabra, hasta que pete
 
+De momento he encontrado un bug y ya no peta, pero no tengo claro si SEE está funcionando bien:
 
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./forth.sh test-07.fs
+
+------------ VERSION 61 ------------------------------ 
+
+* WORDS 
+SEE CFA> ENDCASE ENDOF OF CASE DUMP FORGET WORDS ?IMMEDIATE ?HIDDEN ID. +TO TO VALUE VARIABLE CELLS ALLOT CONSTANT ." S" C, ALIGN ALIGNED DEPTH WITHIN ? U. . .R U.R UWIDTH .S U. HEX DECIMAL SPACES PICK TUCK NIP ( UNLESS REPEAT WHILE AGAIN UNTIL BEGIN ELSE THEN IF RECURSE [COMPILE] '.' '-' '0' 'A' '"' ')' '(' ';' ':' LITERAL NOT FALSE TRUE NEGATE SPACE CR BL '\n' MOD / BYE SYSCALL0 SYSCALL1 SYSCALL2 SYSCALL3 EXECUTE CHAR INTERPRET QUIT TELL LITSTRING 0BRANCH BRANCH ' HIDE HIDDEN IMMEDIATE ; : ] [ , CREATE >DFA >CFA FIND NUMBER WORD EMIT KEY DSP! DSP@ RSP! RSP! RSP@ R> >R F_LENMASK F_HIDDEN F_IMMED DOCOL R0 VERSION BASE S0 HERE LATEST STATE CMOVE C@C! C@ C! -! +! @ ! INVERT XOR OR AND 0>= 0<= 0> 0< 0<> 0= >= <= > < <> = /MOD * - + 8- 8+ 4- 4+ 1- 1+ ?DUP 2SWAP 2DUP 2DROP -ROT ROT OVER DUP SWAP DROP _.S LIT EXIT 
+
+* DUMP 
+10011714 -48 16  1 10  3 53 45 45  0  0 40  0 28  4  1 10 .....SEE..@.(...
+10011724 68  4  1 10 -4  2  1 10 74  2  1 10 -18  2  1 10 h.......t.......
+10011734 74  2  1 10 78  0  1 10  2  0  0  0 -38  C  1 10 t...x...........
+10011744 -40  0  1 10 -50  1  1 10 -68  5  1 10 18  0  0  0 ................
+10011754 -70  C  1 10 -50  0  1 10 74  2  1 10 -78  5  1 10 ........t.......
+10011764 -2C -1 -1 -1 -6C  0  1 10 -5C  0  1 10 2C  9  1 10 ............,...
+10011774 14  4  1 10 -80  8  1 10 -50  0  1 10 -78 13  1 10 ................
+10011784 -80  8  1 10 -50  0  1 10 10 14  1 10 -68  5  1 10 ................
+
+* CASE
+Valor 0
+Valor 1
+Caso por defecto: 5 
+
+------- Testing SEE 
+SEE TEN
+: TEN 268501100 ;
+HEX
+SEE TEN
+: TEN 1001006C ;
+```
 
 🚧 TODO 🚧  
 (DEBUG)  
