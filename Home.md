@@ -5982,7 +5982,20 @@ Caso por defecto: 5
 SEE TEN
 : TEN 10 ;
 ```
+Ya tengo una primera versión lista. No están todas las palabras del kernel extendido. Faltan las relacionadas con las llamadas al sistema, y constantes relacioandas. Tampoco he metido las relacionadas con el código ensamblador. Esto es muy interesante... y sobre todo, muy importante para entender J1a forth...
 
+```forth
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./forth.sh 
+JONESFORTH VERSION 63 
+14927 CELLS REMAINING
+OK 
+BYE
+
+
+Program terminated by calling exit
+
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$
+```
 
 🚧 TODO 🚧  
 (DEBUG)  
