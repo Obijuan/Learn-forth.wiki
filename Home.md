@@ -5703,6 +5703,19 @@ obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$
 
 Voy a cambiar el _.S a hexadecimal, así podemos comprobar si las direcciones de las variables están alineadas, y las podemos buscar en el simulador
 
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./run_rars.sh kernel.s
+STATE
+_.S
+<1> 0x100102d8
+BYE
+
+
+Program terminated by calling exit
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ 
+```
+
+
 
 🚧 TODO 🚧  
 (DEBUG)  
