@@ -5770,8 +5770,81 @@ Out[1]: '0x100102d8'
 ```
 Parece que U. funciona: imprime el numero correcto PERO al terminar hay un problema... Vamos a examinar el código de U.
 
+Antes un experimento... el error se reproduce si se introduce un numero de 9 dígitos:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./forth.sh 
+123456789
+U.
+123456789 Error in /home/obijuan/Develop/Learn-forth/Log/2024-11-10/kernel.s line 90->50: Runtime exception at 0x00400024: Load address not aligned to word boundary 0x0000000a
+
+Simulation terminated due to errors.
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ 
+```
+
+Si el numero es de 8 cifras, la cosa NO peta
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./forth.sh 
+12345678
+U.
+12345678 
+*
+Program terminated by calling exit
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ 
+```
+
+En la implementación de U. se utiliza RECURSION, mediante a la llamada RECURSE
+
+El tamaño de la pila R es de 40 bytes... como cada posicion es de 4 bytes... nos da un tamaño de 10!!! Hay que hacer una pila R MAYOR! Vamos a probar...
+
+La he aumentado una posición más (44 bytes) para comprobar....
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./forth.sh 
+123456789
+U.
+123456789 
+BYE
 
 
+Program terminated by calling exit
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ 
+
+```
+
+SIIIII!!!!! Ha funcionado!!!!  Voy a meter un tamaño mayor.... por ejemplo de 20 posiciones: 80 bytes!
+
+Ahora ya sí que se ejecuta el test-06.fs completo, sin dar errores:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./forth.sh test-06.fs
+5 10 2 3 10 1 
+
+
+   73 )- 0 1 :00AAAAB
+B
+A
+B
+AAAAA
+AAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAA
+AAAAAAAAAA
+B
+AB
+          A
+FF 255 2 
+3 
+5 
+       255
+      4000
+      -543
+        23
+12 0 
+4 
+
+```
 
 🚧 TODO 🚧  
 (DEBUG)  
