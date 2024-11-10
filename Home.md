@@ -5997,6 +5997,16 @@ Program terminated by calling exit
 obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$
 ```
 
+### Desensamblador RISCV
+
+Para practivar Forth voy a hacer un desensamblador del RISCV, así como herramientas de bajo nivel para trabajar con el RISCV
+
+Comenzamos por la instrucción `addi x1, x0, 1`, que es de tipo I, y cuyo código máquina es: `0x00100093`. El problema es partir de ese número y obtener los diferentes campos de la instrucción. El formato de las instrucciones de **tipo I** es:
+
+| imm (12-bits) | rs1 (5) | func3 | rd (5) | opcode (7) |
+
+
+
 🚧 TODO 🚧  
 (DEBUG)  
 
