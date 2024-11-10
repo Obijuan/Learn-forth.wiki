@@ -5715,6 +5715,62 @@ Program terminated by calling exit
 obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ 
 ```
 
+Ahora probamos con el nucleo extendido:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./forth.sh 
+STATE
+_.S
+<1> 0x100102d8
+.S
+26850172Error in /home/obijuan/Develop/Learn-forth/Log/2024-11-10/kernel.s line 90->50: Runtime exception at 0x00400024: Load address not aligned to word boundary 0x0000000a
+
+Simulation terminated due to errors.
+
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ 
+```
+
+La variable STATE funciona: deja el valor en la pila, y con _.S se lee correctamente. Sin embargo con .S PETA, así que el error parece estar ahí...
+
+La implementación de .S depende de U. Así que vamos a probar con U., que imprime un numero sin signo 
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./forth.sh 
+1
+U.
+1 
+STATE
+U.
+268501720 Error in /home/obijuan/Develop/Learn-forth/Log/2024-11-10/kernel.s line 90->50: Runtime exception at 0x00400024: Load address not aligned to word boundary 0x0000000a
+
+Simulation terminated due to errors.
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ 
+```
+
+Vemos que peta!!!!. Así que el error está en U.  Parece que algo se imprime primero... Vamos a comprobarlo imprimiendo en hexadecimal con _.S
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./forth.sh 
+STATE
+_.S
+<1> 0x100102d8
+U.
+268501720 Error in /home/obijuan/Develop/Learn-forth/Log/2024-11-10/kernel.s line 90->50: Runtime exception at 0x00400024: Load address not aligned to word boundary 0x0000000a
+
+Simulation terminated due to errors.
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ 
+```
+
+Efectivamente es el numero correcto en decimal:
+
+```python
+In [1]: hex(268501720)
+Out[1]: '0x100102d8'
+
+```
+Parece que U. funciona: imprime el numero correcto PERO al terminar hay un problema... Vamos a examinar el código de U.
+
+
 
 
 🚧 TODO 🚧  
