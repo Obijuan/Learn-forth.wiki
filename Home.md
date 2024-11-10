@@ -5848,6 +5848,47 @@ FF 255 2
 
 VAAAAAAAAAAAMOS!!!!!!!
 
+A partir de la versión 52 ya tenemos la capacidad de imprimir cadenas!
+
+```bash
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ ./forth.sh test-06.fs
+5 10 2 3 10 1 
+
+
+   73 )- 0 1 :00AAAAB
+B
+A
+B
+AAAAA
+AAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAA
+AAAAAAAAAA
+B
+AB
+          A
+FF 255 2 
+3 
+5 
+       255
+      4000
+      -543
+        23
+12 0 
+4 
+4 268505744 
+HOLA
+HOLA2
+VERSION: 52 
+BYE
+
+
+Program terminated by calling exit
+obijuan@JANEL:~/Develop/Learn-forth/Log/2024-11-10$ 
+```
+
+
+
 🚧 TODO 🚧  
 (DEBUG)  
 
