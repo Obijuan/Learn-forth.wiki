@@ -6005,7 +6005,15 @@ Comenzamos por la instrucción `addi x1, x0, 1`, que es de tipo I, y cuyo códig
 
 | imm (12-bits) | rs1 (5) | func3 | rd (5) | opcode (7) |
 
+## 2024-11-13
 
+El tema de los ensambladores en Forth me resulta muy interesante desde que vi el del swapforth del procesador J1a... He encontrado este artículo que habla sobre el tema:
+
+https://www.bradrodriguez.com/papers/tcjassem.txt
+
+Así que he pensado en intentar hacer uno para el riscv.. Los avances los voy a ir poniendo en este log:
+
+https://github.com/Obijuan/Learn-RISCV/wiki
 
 🚧 TODO 🚧  
 (DEBUG)  
